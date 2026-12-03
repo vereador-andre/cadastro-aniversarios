@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro de Aniversariantes</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #f3f4f6;
+      color: #111827;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    p.subtitle {
+      color: #4b5563;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #16a34a;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #16a34a;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #15803d;
+    }
+
+    button:disabled {
+      background-color: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      font-weight: bold;
+    }
+
+    .status.ok {
+      color: #15803d;
+    }
+
+    .status.erro {
+      color: #dc2626;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+    }
+
+    .lista-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: #fafafa;
+    }
+
+    .lista-item strong {
+      font-size: 1rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .lista-item span {
+      display: block;
+      font-size: 0.88rem;
+      color: #374151;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Cadastro de Aniversário</h1>
+      <p class="subtitle">Preencha os dados para receber seu cartão no WhatsApp no dia do aniversário.</p>
+
+      <form id="cadastroForm">
+        <div class="form-group">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" name="nome" placeholder="Ex.: Maria da Silva" required />
+        </div>
+
+        <div class="form-group">
+          <label for="telefone">Telefone (WhatsApp com DDD)</label>
+          <input
+            type="tel"
+            id="telefone"
+            name="telefone"
+            placeholder="Ex.: 84999998888 ou 5584999998888"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="endereco">Endereço</label>
+          <input
+            type="text"
+            id="endereco"
+            name="endereco"
+            placeholder="Rua, número, bairro, cidade"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="dataNascimento">Data de aniversário</label>
+          <input type="date" id="dataNascimento" name="dataNascimento" required />
+        </div>
+
+        <button type="submit" id="btnSalvar">Salvar Cadastro</button>
+        <div id="statusMsg" class="status"></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Cadastros Salvos</h2>
+      <div id="listaCadastros">Carregando...</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // SUBSTITUA PELOS DADOS DO SEU PROJETO FIREBASE
+    const firebaseConfig = {
+      apiKey: "SUA_API_KEY",
+      authDomain: "SEU_PROJETO.firebaseapp.com",
+      projectId: "SEU_PROJETO",
+      storageBucket: "SEU_PROJETO.appspot.com",
+      messagingSenderId: "SEU_SENDER_ID",
+      appId: "SEU_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const colecaoRef = collection(db, "aniversariantes");
+
+    const form = document.getElementById("cadastroForm");
+    const btnSalvar = document.getElementById("btnSalvar");
+    const statusMsg = document.getElementById("statusMsg");
+    const listaCadastros = document.getElementById("listaCadastros");
+
+    function normalizarTelefoneBR(telefoneRaw) {
+      const somenteDigitos = telefoneRaw.replace(/\D/g, "");
+      if (somenteDigitos.startsWith("55") && somenteDigitos.length >= 12) {
+        return somenteDigitos;
+      }
+      return "55" + somenteDigitos;
+    }
+
+    function formatarDataBR(dataISO) {
+      // dataISO vem no formato YYYY-MM-DD
+      const partes = dataISO.split("-");
+      if (partes.length !== 3) return dataISO;
+      return `${partes[2]}/${partes[1]}/${partes[0]}`;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusMsg.textContent = "";
+      statusMsg.className = "status";
+
+      const nome = document.getElementById("nome").value.trim();
+      const telefoneDigitado = document.getElementById("telefone").value.trim();
+      const endereco = document.getElementById("endereco").value.trim();
+      const dataNascimento = document.getElementById("dataNascimento").value;
+
+      const telefoneWhatsApp = normalizarTelefoneBR(telefoneDigitado);
+
+      if (!nome || telefoneWhatsApp.length < 12 || !endereco || !dataNascimento) {
+        statusMsg.textContent = "Preencha todos os campos corretamente (incluindo DDD).";
+        statusMsg.classList.add("erro");
+        return;
+      }
+
+      // Ex.: "2026-12-01" -> mesDia = "12-01", mes = "12", dia = "01"
+      const [, mes, dia] = dataNascimento.split("-");
+      const mesDia = `${mes}-${dia}`;
+
+      btnSalvar.disabled = true;
+      btnSalvar.textContent = "Salvando...";
+
+      try {
+        await addDoc(colecaoRef, {
+          nome,
+          telefone: telefoneWhatsApp,
+          telefoneOriginal: telefoneDigitado,
+          endereco,
+          dataNascimento,
+          mesDia,
+          dia,
+          mes,
+          criadoEm: new Date().toISOString()
+        });
+
+        statusMsg.textContent = "Cadastro salvo com sucesso!";
+        statusMsg.classList.add("ok");
+        form.reset();
+      } catch (err) {
+        console.error(err);
+        statusMsg.textContent = "Erro ao salvar no Firebase. Verifique as regras do Firestore.";
+        statusMsg.classList.add("erro");
+      } finally {
+        btnSalvar.disabled = false;
+        btnSalvar.textContent = "Salvar Cadastro";
+      }
+    });
+
+    const q = query(colecaoRef, orderBy("criadoEm", "desc"));
+    onSnapshot(q, (snapshot) => {
+      if (snapshot.empty) {
+        listaCadastros.innerHTML = "<p>Nenhum cadastro encontrado ainda.</p>";
+        return;
+      }
+
+      listaCadastros.innerHTML = "";
+      snapshot.forEach((docSnap) => {
+        const d = docSnap.data();
+        const div = document.createElement("div");
+        div.className = "lista-item";
+        div.innerHTML = `
+          <strong>${escapeHTML(d.nome)}</strong>
+          <span>WhatsApp: +${escapeHTML(d.telefone)}</span>
+          <span>Endereço: ${escapeHTML(d.endereco)}</span>
+          <span>Aniversário: ${escapeHTML(formatarDataBR(d.dataNascimento))}</span>
+        `;
+        listaCadastros.appendChild(div);
+      });
+    });
+
+    function escapeHTML(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
