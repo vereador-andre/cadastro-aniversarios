@@ -15,31 +15,38 @@
     body {
       background-color: #f3f4f6;
       color: #111827;
-      padding: 20px;
+      padding: 16px;
     }
 
     .container {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
     }
 
     .card {
       background: #ffffff;
       border-radius: 12px;
-      padding: 24px;
+      padding: 20px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     h1 {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       margin-bottom: 6px;
+      color: #111827;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      color: #111827;
     }
 
     p.subtitle {
       color: #4b5563;
-      font-size: 0.95rem;
-      margin-bottom: 20px;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
     }
 
     .form-group {
@@ -53,7 +60,7 @@
       margin-bottom: 6px;
     }
 
-    input {
+    input, textarea {
       width: 100%;
       padding: 11px 12px;
       border: 1px solid #d1d5db;
@@ -61,12 +68,24 @@
       font-size: 1rem;
     }
 
-    input:focus {
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.4;
+    }
+
+    input:focus, textarea:focus {
       outline: none;
       border-color: #16a34a;
     }
 
-    button {
+    .dica {
+      font-size: 0.82rem;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+
+    .btn {
       width: 100%;
       padding: 12px;
       background-color: #16a34a;
@@ -78,18 +97,26 @@
       cursor: pointer;
     }
 
-    button:hover {
+    .btn:hover {
       background-color: #15803d;
     }
 
-    button:disabled {
+    .btn-azul {
+      background-color: #2563eb;
+    }
+
+    .btn-azul:hover {
+      background-color: #1d4ed8;
+    }
+
+    .btn:disabled {
       background-color: #9ca3af;
       cursor: not-allowed;
     }
 
     .status {
-      margin-top: 12px;
-      font-size: 0.92rem;
+      margin-top: 10px;
+      font-size: 0.9rem;
       font-weight: bold;
     }
 
@@ -101,21 +128,43 @@
       color: #dc2626;
     }
 
-    h2 {
-      font-size: 1.2rem;
-      margin-bottom: 14px;
+    .preview-box {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 14px;
+      white-space: pre-wrap;
+      font-size: 0.92rem;
+      color: #14532d;
     }
 
     .lista-item {
       border: 1px solid #e5e7eb;
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 14px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       background: #fafafa;
     }
 
+    .lista-item.hoje {
+      border: 2px solid #16a34a;
+      background: #f0fdf4;
+    }
+
+    .badge-hoje {
+      display: inline-block;
+      background: #16a34a;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
     .lista-item strong {
-      font-size: 1rem;
+      font-size: 1.02rem;
       display: block;
       margin-bottom: 4px;
     }
@@ -126,54 +175,89 @@
       color: #374151;
       margin-top: 2px;
     }
+
+    .acoes {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-mini {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-whats {
+      background-color: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-excluir {
+      background-color: #fee2e2;
+      color: #b91c1c;
+    }
   </style>
 </head>
 <body>
   <div class="container">
+    <!-- BLOCO 1: FORMULÁRIO DE CADASTRO -->
     <div class="card">
       <h1>Cadastro de Aniversário</h1>
-      <p class="subtitle">Preencha os dados para receber seu cartão no WhatsApp no dia do aniversário.</p>
+      <p class="subtitle">Cadastre os dados para envio do cartão de aniversário no WhatsApp.</p>
 
       <form id="cadastroForm">
         <div class="form-group">
           <label for="nome">Nome completo</label>
-          <input type="text" id="nome" name="nome" placeholder="Ex.: Maria da Silva" required />
+          <input type="text" id="nome" placeholder="Ex.: Maria da Silva" required />
         </div>
 
         <div class="form-group">
           <label for="telefone">Telefone (WhatsApp com DDD)</label>
-          <input
-            type="tel"
-            id="telefone"
-            name="telefone"
-            placeholder="Ex.: 84999998888 ou 5584999998888"
-            required
-          />
+          <input type="tel" id="telefone" placeholder="Ex.: 84999998888" required />
         </div>
 
         <div class="form-group">
           <label for="endereco">Endereço</label>
-          <input
-            type="text"
-            id="endereco"
-            name="endereco"
-            placeholder="Rua, número, bairro, cidade"
-            required
-          />
+          <input type="text" id="endereco" placeholder="Rua, número, bairro, cidade" required />
         </div>
 
         <div class="form-group">
           <label for="dataNascimento">Data de aniversário</label>
-          <input type="date" id="dataNascimento" name="dataNascimento" required />
+          <input type="date" id="dataNascimento" required />
         </div>
 
-        <button type="submit" id="btnSalvar">Salvar Cadastro</button>
+        <button type="submit" class="btn" id="btnSalvar">Salvar Cadastro</button>
         <div id="statusMsg" class="status"></div>
       </form>
     </div>
 
+    <!-- BLOCO 2: MODELO DO CARTÃO DE MENSAGEM -->
     <div class="card">
-      <h2>Cadastros Salvos</h2>
+      <h2>Cartão de Mensagem (Modelo)</h2>
+      <p class="subtitle">Personalize o texto do cartão. Use <strong>{nome}</strong> onde quiser que apareça o nome da pessoa.</p>
+
+      <div class="form-group">
+        <label for="textoCartao">Texto do cartão</label>
+        <textarea id="textoCartao"></textarea>
+        <div class="dica">Exemplo: Feliz Aniversário, {nome}! Desejamos muita saúde e paz.</div>
+      </div>
+
+      <button type="button" class="btn btn-azul" id="btnSalvarCartao">Salvar Modelo do Cartão</button>
+      <div id="statusCartao" class="status"></div>
+
+      <div class="preview-box" id="previewCartao"></div>
+    </div>
+
+    <!-- BLOCO 3: LISTA DE CADASTRADOS -->
+    <div class="card">
+      <h2>Cadastros Salvos (<span id="totalCadastros">0</span>)</h2>
       <div id="listaCadastros">Carregando...</div>
     </div>
   </div>
@@ -184,6 +268,10 @@
       getFirestore,
       collection,
       addDoc,
+      doc,
+      getDoc,
+      setDoc,
+      deleteDoc,
       onSnapshot,
       query,
       orderBy
@@ -202,11 +290,74 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const colecaoRef = collection(db, "aniversariantes");
+    const configCartaoRef = doc(db, "configuracoes", "cartao");
+
+    const TEXTO_PADRAO =
+      "🎉 *Feliz Aniversário, {nome}!* 🎉\n\n" +
+      "Desejamos a você um dia repleto de saúde, paz, conquistas e alegrias.\n" +
+      "Que este novo ciclo seja abençoado para você e toda a sua família!";
 
     const form = document.getElementById("cadastroForm");
     const btnSalvar = document.getElementById("btnSalvar");
     const statusMsg = document.getElementById("statusMsg");
     const listaCadastros = document.getElementById("listaCadastros");
+    const totalCadastros = document.getElementById("totalCadastros");
+
+    const textoCartaoEl = document.getElementById("textoCartao");
+    const btnSalvarCartao = document.getElementById("btnSalvarCartao");
+    const statusCartao = document.getElementById("statusCartao");
+    const previewCartao = document.getElementById("previewCartao");
+
+    let modeloAtual = TEXTO_PADRAO;
+
+    function atualizarPreview() {
+      const texto = textoCartaoEl.value || TEXTO_PADRAO;
+      previewCartao.textContent = "Prévia do cartão:\n\n" + texto.replace(/\{nome\}/gi, "Maria da Silva");
+    }
+
+    async function carregarModeloCartao() {
+      try {
+        const snap = await getDoc(configCartaoRef);
+        if (snap.exists() && snap.data().mensagem) {
+          modeloAtual = snap.data().mensagem;
+        }
+      } catch (err) {
+        console.error("Erro ao carregar modelo do cartão:", err);
+      }
+      textoCartaoEl.value = modeloAtual;
+      atualizarPreview();
+    }
+
+    textoCartaoEl.addEventListener("input", atualizarPreview);
+
+    btnSalvarCartao.addEventListener("click", async () => {
+      const novoTexto = textoCartaoEl.value.trim();
+      if (!novoTexto) {
+        statusCartao.textContent = "Digite uma mensagem para o cartão.";
+        statusCartao.className = "status erro";
+        return;
+      }
+
+      btnSalvarCartao.disabled = true;
+      btnSalvarCartao.textContent = "Salvando modelo...";
+
+      try {
+        await setDoc(configCartaoRef, {
+          mensagem: novoTexto,
+          atualizadoEm: new Date().toISOString()
+        });
+        modeloAtual = novoTexto;
+        statusCartao.textContent = "Modelo do cartão salvo com sucesso!";
+        statusCartao.className = "status ok";
+      } catch (err) {
+        console.error(err);
+        statusCartao.textContent = "Erro ao salvar modelo. Verifique as regras do Firestore.";
+        statusCartao.className = "status erro";
+      } finally {
+        btnSalvarCartao.disabled = false;
+        btnSalvarCartao.textContent = "Salvar Modelo do Cartão";
+      }
+    });
 
     function normalizarTelefoneBR(telefoneRaw) {
       const somenteDigitos = telefoneRaw.replace(/\D/g, "");
@@ -217,10 +368,16 @@
     }
 
     function formatarDataBR(dataISO) {
-      // dataISO vem no formato YYYY-MM-DD
       const partes = dataISO.split("-");
       if (partes.length !== 3) return dataISO;
       return `${partes[2]}/${partes[1]}/${partes[0]}`;
+    }
+
+    function obterMesDiaHoje() {
+      const hoje = new Date();
+      const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+      const dia = String(hoje.getDate()).padStart(2, "0");
+      return `${mes}-${dia}`;
     }
 
     form.addEventListener("submit", async (e) => {
@@ -236,12 +393,11 @@
       const telefoneWhatsApp = normalizarTelefoneBR(telefoneDigitado);
 
       if (!nome || telefoneWhatsApp.length < 12 || !endereco || !dataNascimento) {
-        statusMsg.textContent = "Preencha todos os campos corretamente (incluindo DDD).";
+        statusMsg.textContent = "Preencha todos os campos corretamente (com DDD).";
         statusMsg.classList.add("erro");
         return;
       }
 
-      // Ex.: "2026-12-01" -> mesDia = "12-01", mes = "12", dia = "01"
       const [, mes, dia] = dataNascimento.split("-");
       const mesDia = `${mes}-${dia}`;
 
@@ -274,28 +430,6 @@
       }
     });
 
-    const q = query(colecaoRef, orderBy("criadoEm", "desc"));
-    onSnapshot(q, (snapshot) => {
-      if (snapshot.empty) {
-        listaCadastros.innerHTML = "<p>Nenhum cadastro encontrado ainda.</p>";
-        return;
-      }
-
-      listaCadastros.innerHTML = "";
-      snapshot.forEach((docSnap) => {
-        const d = docSnap.data();
-        const div = document.createElement("div");
-        div.className = "lista-item";
-        div.innerHTML = `
-          <strong>${escapeHTML(d.nome)}</strong>
-          <span>WhatsApp: +${escapeHTML(d.telefone)}</span>
-          <span>Endereço: ${escapeHTML(d.endereco)}</span>
-          <span>Aniversário: ${escapeHTML(formatarDataBR(d.dataNascimento))}</span>
-        `;
-        listaCadastros.appendChild(div);
-      });
-    });
-
     function escapeHTML(str = "") {
       return String(str)
         .replace(/&/g, "&amp;")
@@ -303,6 +437,54 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
+
+    const q = query(colecaoRef, orderBy("criadoEm", "desc"));
+    onSnapshot(q, (snapshot) => {
+      totalCadastros.textContent = snapshot.size;
+
+      if (snapshot.empty) {
+        listaCadastros.innerHTML = "<p>Nenhum cadastro encontrado ainda.</p>";
+        return;
+      }
+
+      const mesDiaHoje = obterMesDiaHoje();
+      listaCadastros.innerHTML = "";
+
+      snapshot.forEach((docSnap) => {
+        const d = docSnap.data();
+        const ehHoje = d.mesDia === mesDiaHoje;
+        const mensagemPronta = (textoCartaoEl.value || modeloAtual).replace(/\{nome\}/gi, d.nome);
+        const linkWhatsApp = `https://wa.me/${encodeURIComponent(d.telefone)}?text=${encodeURIComponent(mensagemPronta)}`;
+
+        const div = document.createElement("div");
+        div.className = ehHoje ? "lista-item hoje" : "lista-item";
+        div.innerHTML = `
+          ${ehHoje ? '<div class="badge-hoje">🎂 ANIVERSARIANTE DE HOJE</div>' : ""}
+          <strong>${escapeHTML(d.nome)}</strong>
+          <span>WhatsApp: +${escapeHTML(d.telefone)}</span>
+          <span>Endereço: ${escapeHTML(d.endereco)}</span>
+          <span>Aniversário: ${escapeHTML(formatarDataBR(d.dataNascimento))}</span>
+          <div class="acoes">
+            <a class="btn-mini btn-whats" href="${linkWhatsApp}" target="_blank" rel="noopener noreferrer">
+              Enviar cartão no WhatsApp
+            </a>
+            <button type="button" class="btn-mini btn-excluir" data-id="${docSnap.id}">
+              Excluir
+            </button>
+          </div>
+        `;
+
+        div.querySelector(".btn-excluir").addEventListener("click", async () => {
+          if (confirm(`Deseja realmente excluir o cadastro de ${d.nome}?`)) {
+            await deleteDoc(doc(db, "aniversariantes", docSnap.id));
+          }
+        });
+
+        listaCadastros.appendChild(div);
+      });
+    });
+
+    await carregarModeloCartao();
   </script>
 </body>
 </html>
