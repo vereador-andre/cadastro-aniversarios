@@ -20,7 +20,7 @@ jobs:
       - name: Instalar Firebase SDK
         run: npm install firebase@10.14.1
 
-      - name: Executar envio dos aniversariantes do dia
+      - name: Executar verificação e envio dos aniversariantes do dia
         env:
           FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
           FIREBASE_AUTH_DOMAIN: ${{ secrets.FIREBASE_AUTH_DOMAIN }}
