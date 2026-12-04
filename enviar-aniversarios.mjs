@@ -6,6 +6,7 @@ import {
   where,
   getDocs,
   doc,
+  getDoc,
   updateDoc
 } from "firebase/firestore";
 
@@ -18,12 +19,15 @@ const firebaseConfig = {
   appId: process.env.FIREBASE_APP_ID
 };
 
-// URL do seu endpoint/webhook de envio de WhatsApp e token opcional
-const WHATSAPP_WEBHOOK_URL = process.env.WHATSAPP_WEBHOOK_URL;
+const WHATSAPP_WEBHOOK_URL = process.env.WHATSAPP_WEBHOOK_URL || "";
 const WHATSAPP_WEBHOOK_TOKEN = process.env.WHATSAPP_WEBHOOK_TOKEN || "";
 
+const TEXTO_PADRAO =
+  "🎉 *Feliz Aniversário, {nome}!* 🎉\n\n" +
+  "Desejamos a você um dia repleto de saúde, paz, conquistas e alegrias.\n" +
+  "Que este novo ciclo seja abençoado para você e toda a sua família!";
+
 function obterDataHojeBrasil() {
-  // Formata no fuso do Brasil (UTC-3 / America/Fortaleza) -> DD/MM/YYYY
   const partes = new Intl.DateTimeFormat("pt-BR", {
     timeZone: "America/Fortaleza",
     year: "numeric",
@@ -41,18 +45,33 @@ function obterDataHojeBrasil() {
   };
 }
 
-// EDITE AQUI O CARTÃO / MENSAGEM QUE VOCÊ QUER ENVIAR
-function montarCartaoMensagem(pessoa) {
-  return (
-    `🎉 *Feliz Aniversário, ${pessoa.nome}!* 🎉\n\n` +
-    `Desejamos a você um dia cheio de saúde, paz, conquistas e alegrias.\n` +
-    `Que este novo ciclo seja especial para você e sua família!`
-  );
+async function obterModeloCartao(db) {
+  try {
+    const snap = await getDoc(doc(db, "configuracoes", "cartao"));
+    if (snap.exists() && snap.data().mensagem) {
+      return snap.data().mensagem;
+    }
+  } catch (err) {
+    console.warn("Não foi possível ler o modelo personalizado, usando padrão:", err.message);
+  }
+  return TEXTO_PADRAO;
+}
+
+function montarCartaoMensagem(modelo, pessoa) {
+  return modelo.replace(/\{nome\}/gi, pessoa.nome);
 }
 
 async function enviarMensagemWhatsApp(pessoa, mensagem) {
+  // Se ainda não configurou o webhook do WhatsApp, roda em modo simulação sem falhar
   if (!WHATSAPP_WEBHOOK_URL) {
-    throw new Error("WHATSAPP_WEBHOOK_URL não configurada nos Secrets do GitHub.");
+    console.log("--------------------------------------------------");
+    console.log("[MODO SIMULAÇÃO - WHATSAPP_WEBHOOK_URL ainda não configurada]");
+    console.log(`Para: +${pessoa.telefone} (${pessoa.nome})`);
+    console.log(`Endereço: ${pessoa.endereco}`);
+    console.log("Mensagem gerada:");
+    console.log(mensagem);
+    console.log("--------------------------------------------------");
+    return false;
   }
 
   const headers = {
@@ -79,6 +98,8 @@ async function enviarMensagemWhatsApp(pessoa, mensagem) {
     const corpoErro = await resposta.text();
     throw new Error(`Falha no envio (${resposta.status}): ${corpoErro}`);
   }
+
+  return true;
 }
 
 async function executar() {
@@ -88,34 +109,33 @@ async function executar() {
   const { mesDia, anoAtual } = obterDataHojeBrasil();
   console.log(`Verificando aniversariantes para MM-DD = ${mesDia} (Ano: ${anoAtual})`);
 
+  const modeloCartao = await obterModeloCartao(db);
   const q = query(collection(db, "aniversariantes"), where("mesDia", "==", mesDia));
   const snapshot = await getDocs(q);
 
   if (snapshot.empty) {
-    console.log("Nenhum aniversariante hoje.");
+    console.log("Nenhum aniversariante encontrado para hoje.");
     return;
   }
 
   for (const docSnap of snapshot.docs) {
     const pessoa = docSnap.data();
 
-    // Evita enviar duas vezes no mesmo ano caso o workflow rode novamente
     if (pessoa.ultimoEnvioAno === anoAtual) {
-      console.log(`Mensagem já enviada este ano para ${pessoa.nome}. Pulando.`);
+      console.log(`Cartão já enviado este ano para ${pessoa.nome}. Pulando.`);
       continue;
     }
 
-    const mensagem = montarCartaoMensagem(pessoa);
-    console.log(`Enviando cartão para ${pessoa.nome} (${pessoa.telefone})...`);
+    const mensagem = montarCartaoMensagem(modeloCartao, pessoa);
+    const enviadoReal = await enviarMensagemWhatsApp(pessoa, mensagem);
 
-    await enviarMensagemWhatsApp(pessoa, mensagem);
-
-    await updateDoc(doc(db, "aniversariantes", docSnap.id), {
-      ultimoEnvioAno: anoAtual,
-      ultimoEnvioEm: new Date().toISOString()
-    });
-
-    console.log(`Enviado com sucesso para ${pessoa.nome}!`);
+    if (enviadoReal) {
+      await updateDoc(doc(db, "aniversariantes", docSnap.id), {
+        ultimoEnvioAno: anoAtual,
+        ultimoEnvioEm: new Date().toISOString()
+      });
+      console.log(`Enviado e registrado com sucesso para ${pessoa.nome}!`);
+    }
   }
 }
 
