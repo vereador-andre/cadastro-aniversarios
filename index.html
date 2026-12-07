@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cadastro de Aniversariantes</title>
+  <title>Cadastro de Aniversariantes e Cartões</title>
   <style>
     * {
       box-sizing: border-box;
@@ -19,26 +19,26 @@
     }
 
     .container {
-      max-width: 760px;
+      max-width: 860px;
       margin: 0 auto;
     }
 
     .card {
       background: #ffffff;
       border-radius: 12px;
-      padding: 20px;
+      padding: 22px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     h1 {
       font-size: 1.45rem;
       margin-bottom: 6px;
-      color: #111827;
+      color: #065f46;
     }
 
     h2 {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       margin-bottom: 12px;
       color: #111827;
     }
@@ -49,6 +49,24 @@
       margin-bottom: 18px;
     }
 
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .form-group {
       margin-bottom: 14px;
     }
@@ -56,87 +74,130 @@
     label {
       display: block;
       font-weight: bold;
-      font-size: 0.9rem;
-      margin-bottom: 6px;
+      font-size: 0.88rem;
+      margin-bottom: 5px;
+      color: #374151;
     }
 
-    input, textarea {
+    input, select, textarea {
       width: 100%;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border: 1px solid #d1d5db;
       border-radius: 8px;
-      font-size: 1rem;
+      font-size: 0.96rem;
+      background: #fff;
     }
 
     textarea {
-      min-height: 110px;
       resize: vertical;
-      line-height: 1.4;
+      min-height: 95px;
     }
 
-    input:focus, textarea:focus {
+    input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: #16a34a;
     }
 
-    .dica {
-      font-size: 0.82rem;
-      color: #6b7280;
-      margin-top: 4px;
-    }
-
-    .btn {
-      width: 100%;
-      padding: 12px;
+    button {
+      padding: 11px 16px;
       background-color: #16a34a;
       color: #ffffff;
       border: none;
       border-radius: 8px;
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: bold;
       cursor: pointer;
+      transition: background 0.2s;
     }
 
-    .btn:hover {
+    button:hover {
       background-color: #15803d;
+    }
+
+    button:disabled {
+      background-color: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      border-radius: 6px;
     }
 
     .btn-azul {
       background-color: #2563eb;
     }
-
     .btn-azul:hover {
       background-color: #1d4ed8;
     }
 
-    .btn:disabled {
-      background-color: #9ca3af;
-      cursor: not-allowed;
+    .btn-cinza {
+      background-color: #4b5563;
+    }
+    .btn-cinza:hover {
+      background-color: #374151;
+    }
+
+    .btn-vermelho {
+      background-color: #dc2626;
+    }
+    .btn-vermelho:hover {
+      background-color: #b91c1c;
     }
 
     .status {
-      margin-top: 10px;
+      margin-top: 12px;
       font-size: 0.9rem;
       font-weight: bold;
+      padding: 10px;
+      border-radius: 8px;
+      display: none;
     }
 
     .status.ok {
-      color: #15803d;
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
     }
 
     .status.erro {
-      color: #dc2626;
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
     }
 
-    .preview-box {
-      background: #dcfce7;
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: bold;
+      margin-right: 6px;
+    }
+
+    .badge-enviado {
+      background-color: #dcfce7;
+      color: #166534;
       border: 1px solid #86efac;
-      border-radius: 10px;
-      padding: 14px;
-      margin-top: 14px;
-      white-space: pre-wrap;
-      font-size: 0.92rem;
-      color: #14532d;
+    }
+
+    .badge-pendente {
+      background-color: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .badge-ativo {
+      background-color: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #93c5fd;
     }
 
     .lista-item {
@@ -147,119 +208,235 @@
       background: #fafafa;
     }
 
-    .lista-item.hoje {
-      border: 2px solid #16a34a;
-      background: #f0fdf4;
+    .lista-item.ativo-card {
+      border: 2px solid #2563eb;
+      background: #eff6ff;
     }
 
-    .badge-hoje {
-      display: inline-block;
-      background: #16a34a;
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: bold;
-      padding: 3px 8px;
-      border-radius: 999px;
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
       margin-bottom: 6px;
     }
 
     .lista-item strong {
       font-size: 1.02rem;
-      display: block;
-      margin-bottom: 4px;
+      color: #111827;
     }
 
-    .lista-item span {
-      display: block;
+    .lista-item p {
       font-size: 0.88rem;
       color: #374151;
-      margin-top: 2px;
+      margin-top: 3px;
+      line-height: 1.4;
     }
 
-    .acoes {
+    .acoes-item {
       display: flex;
       gap: 8px;
-      margin-top: 12px;
       flex-wrap: wrap;
+      margin-top: 10px;
     }
 
-    .btn-mini {
+    .midia-preview {
+      margin-top: 10px;
+      max-width: 280px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #d1d5db;
+    }
+
+    .midia-preview img, .midia-preview video {
+      width: 100%;
+      display: block;
+      max-height: 220px;
+      object-fit: cover;
+    }
+
+    .resumo-contadores {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: #374151;
+    }
+
+    .resumo-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
       padding: 8px 12px;
-      border: none;
-      border-radius: 6px;
-      font-size: 0.85rem;
+      border-radius: 8px;
       font-weight: bold;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-block;
-    }
-
-    .btn-whats {
-      background-color: #16a34a;
-      color: #ffffff;
-    }
-
-    .btn-excluir {
-      background-color: #fee2e2;
-      color: #b91c1c;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- BLOCO 1: FORMULÁRIO DE CADASTRO -->
+
+    <!-- BLOCO 1: CADASTRO DE ANIVERSARIANTE -->
     <div class="card">
-      <h1>Cadastro de Aniversário</h1>
-      <p class="subtitle">Cadastre os dados para envio do cartão de aniversário no WhatsApp.</p>
+      <h1>Cadastro de Aniversariante</h1>
+      <p class="subtitle">Cadastre os dados do contato. A data precisa apenas do dia e do mês.</p>
 
       <form id="cadastroForm">
-        <div class="form-group">
-          <label for="nome">Nome completo</label>
-          <input type="text" id="nome" placeholder="Ex.: Maria da Silva" required />
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="nome">Nome completo *</label>
+            <input type="text" id="nome" placeholder="Ex.: Maria da Silva" required />
+          </div>
+
+          <div class="form-group">
+            <label for="telefone">Telefone (WhatsApp com DDD) *</label>
+            <input type="tel" id="telefone" placeholder="Ex.: 84999998888" required />
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="telefone">Telefone (WhatsApp com DDD)</label>
-          <input type="tel" id="telefone" placeholder="Ex.: 84999998888" required />
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="endereco">Endereço *</label>
+            <input type="text" id="endereco" placeholder="Rua, número, bairro, cidade" required />
+          </div>
+
+          <div class="form-group">
+            <label>Data de aniversário (Dia e Mês) *</label>
+            <div class="grid-2">
+              <select id="diaAniversario" required>
+                <option value="">Dia</option>
+              </select>
+              <select id="mesAniversario" required>
+                <option value="">Mês</option>
+                <option value="01">Janeiro (01)</option>
+                <option value="02">Fevereiro (02)</option>
+                <option value="03">Março (03)</option>
+                <option value="04">Abril (04)</option>
+                <option value="05">Maio (05)</option>
+                <option value="06">Junho (06)</option>
+                <option value="07">Julho (07)</option>
+                <option value="08">Agosto (08)</option>
+                <option value="09">Setembro (09)</option>
+                <option value="10">Outubro (10)</option>
+                <option value="11">Novembro (11)</option>
+                <option value="12">Dezembro (12)</option>
+              </select>
+            </div>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="endereco">Endereço</label>
-          <input type="text" id="endereco" placeholder="Rua, número, bairro, cidade" required />
-        </div>
-
-        <div class="form-group">
-          <label for="dataNascimento">Data de aniversário</label>
-          <input type="date" id="dataNascimento" required />
-        </div>
-
-        <button type="submit" class="btn" id="btnSalvar">Salvar Cadastro</button>
-        <div id="statusMsg" class="status"></div>
+        <button type="submit" id="btnSalvarCadastro" class="btn-full">Salvar Cadastro</button>
+        <div id="statusCadastro" class="status"></div>
       </form>
     </div>
 
-    <!-- BLOCO 2: MODELO DO CARTÃO DE MENSAGEM -->
+    <!-- BLOCO 2: MODELOS DE CARTÃO (MÚLTIPLAS OPÇÕES + IMAGEM/VÍDEO) -->
     <div class="card">
-      <h2>Cartão de Mensagem (Modelo)</h2>
-      <p class="subtitle">Personalize o texto do cartão. Use <strong>{nome}</strong> onde quiser que apareça o nome da pessoa.</p>
+      <h2>Modelos de Cartão de Aniversário</h2>
+      <p class="subtitle">Crie vários modelos com texto, imagem ou vídeo. Use <strong>{nome}</strong> para inserir automaticamente o nome do aniversariante. Marque qual modelo ficará <strong>Ativo</strong> para o envio automático.</p>
 
-      <div class="form-group">
-        <label for="textoCartao">Texto do cartão</label>
-        <textarea id="textoCartao"></textarea>
-        <div class="dica">Exemplo: Feliz Aniversário, {nome}! Desejamos muita saúde e paz.</div>
+      <form id="modeloForm">
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="tituloModelo">Nome do modelo *</label>
+            <input type="text" id="tituloModelo" placeholder="Ex.: Cartão Oficial com Vídeo" required />
+          </div>
+
+          <div class="form-group">
+            <label for="tipoMidia">Mídia do cartão (opcional)</label>
+            <select id="tipoMidia">
+              <option value="nenhuma">Apenas texto (sem imagem/vídeo)</option>
+              <option value="imagem">Imagem (Foto / Arte)</option>
+              <option value="video">Vídeo</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="grupoMidia" style="display: none;">
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="urlMidia">Link direto da imagem ou vídeo (URL)</label>
+              <input type="url" id="urlMidia" placeholder="https://exemplo.com/cartao.jpg ou .mp4" />
+            </div>
+
+            <div class="form-group">
+              <label for="arquivoMidia">Ou envie do celular/computador (Cloudinary)</label>
+              <input type="file" id="arquivoMidia" accept="image/*,video/*" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="textoModelo">Mensagem do cartão *</label>
+          <textarea id="textoModelo" placeholder="🎉 Feliz Aniversário, {nome}! Desejamos muita saúde, paz e realizações!" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" id="definirComoAtivo" style="width: auto;" checked />
+            Definir este modelo como o cartão ativo para os próximos envios
+          </label>
+        </div>
+
+        <button type="submit" id="btnSalvarModelo" class="btn-full btn-azul">Salvar Modelo de Cartão</button>
+        <div id="statusModelo" class="status"></div>
+      </form>
+
+      <div style="margin-top: 20px;">
+        <h3 style="font-size: 1rem; margin-bottom: 10px;">Modelos Salvos</h3>
+        <div id="listaModelos">Carregando modelos...</div>
+      </div>
+    </div>
+
+    <!-- BLOCO 3: CADASTROS SALVOS COM FILTROS E ALERTA DE ENVIO -->
+    <div class="card">
+      <h2>Cadastros Salvos</h2>
+
+      <div class="resumo-contadores">
+        <div class="resumo-box" id="contTotal">Total: 0</div>
+        <div class="resumo-box" id="contEnviados" style="color: #166534;">Já enviados este ano: 0</div>
+        <div class="resumo-box" id="contPendentes" style="color: #92400e;">Pendentes: 0</div>
       </div>
 
-      <button type="button" class="btn btn-azul" id="btnSalvarCartao">Salvar Modelo do Cartão</button>
-      <div id="statusCartao" class="status"></div>
+      <div class="grid-3" style="margin-bottom: 16px;">
+        <div>
+          <label for="filtroBusca">Buscar por nome, telefone ou endereço</label>
+          <input type="text" id="filtroBusca" placeholder="Digite para filtrar..." />
+        </div>
 
-      <div class="preview-box" id="previewCartao"></div>
+        <div>
+          <label for="filtroMes">Filtrar por mês</label>
+          <select id="filtroMes">
+            <option value="">Todos os meses</option>
+            <option value="01">Janeiro</option>
+            <option value="02">Fevereiro</option>
+            <option value="03">Março</option>
+            <option value="04">Abril</option>
+            <option value="05">Maio</option>
+            <option value="06">Junho</option>
+            <option value="07">Julho</option>
+            <option value="08">Agosto</option>
+            <option value="09">Setembro</option>
+            <option value="10">Outubro</option>
+            <option value="11">Novembro</option>
+            <option value="12">Dezembro</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filtroStatus">Status do envio</label>
+          <select id="filtroStatus">
+            <option value="todos">Todos</option>
+            <option value="enviado">Já enviado</option>
+            <option value="pendente">Ainda não enviado</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="listaCadastros">Carregando cadastros...</div>
     </div>
 
-    <!-- BLOCO 3: LISTA DE CADASTRADOS -->
-    <div class="card">
-      <h2>Cadastros Salvos (<span id="totalCadastros">0</span>)</h2>
-      <div id="listaCadastros">Carregando...</div>
-    </div>
   </div>
 
   <script type="module">
@@ -268,16 +445,18 @@
       getFirestore,
       collection,
       addDoc,
-      doc,
-      getDoc,
-      setDoc,
-      deleteDoc,
+      getDocs,
       onSnapshot,
       query,
-      orderBy
+      orderBy,
+      doc,
+      updateDoc,
+      deleteDoc
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // SUBSTITUA PELOS DADOS DO SEU PROJETO FIREBASE
+    // =========================================================================
+    // 1. SUBSTITUA PELOS DADOS REAIS DO SEU PROJETO FIREBASE
+    // =========================================================================
     const firebaseConfig = {
       apiKey: "SUA_API_KEY",
       authDomain: "SEU_PROJETO.firebaseapp.com",
@@ -287,148 +466,30 @@
       appId: "SEU_APP_ID"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const colecaoRef = collection(db, "aniversariantes");
-    const configCartaoRef = doc(db, "configuracoes", "cartao");
+    // (Opcional) Se quiser fazer upload direto de arquivo de imagem/vídeo do aparelho:
+    const CLOUDINARY_CLOUD_NAME = ""; // Ex.: "seu-cloud-name"
+    const CLOUDINARY_UPLOAD_PRESET = ""; // Ex.: "seu-upload-preset"
 
-    const TEXTO_PADRAO =
-      "🎉 *Feliz Aniversário, {nome}!* 🎉\n\n" +
-      "Desejamos a você um dia repleto de saúde, paz, conquistas e alegrias.\n" +
-      "Que este novo ciclo seja abençoado para você e toda a sua família!";
-
-    const form = document.getElementById("cadastroForm");
-    const btnSalvar = document.getElementById("btnSalvar");
-    const statusMsg = document.getElementById("statusMsg");
-    const listaCadastros = document.getElementById("listaCadastros");
-    const totalCadastros = document.getElementById("totalCadastros");
-
-    const textoCartaoEl = document.getElementById("textoCartao");
-    const btnSalvarCartao = document.getElementById("btnSalvarCartao");
-    const statusCartao = document.getElementById("statusCartao");
-    const previewCartao = document.getElementById("previewCartao");
-
-    let modeloAtual = TEXTO_PADRAO;
-
-    function atualizarPreview() {
-      const texto = textoCartaoEl.value || TEXTO_PADRAO;
-      previewCartao.textContent = "Prévia do cartão:\n\n" + texto.replace(/\{nome\}/gi, "Maria da Silva");
+    // Preenche os dias de 01 a 31 no select
+    const selectDia = document.getElementById("diaAniversario");
+    for (let d = 1; d <= 31; d++) {
+      const diaFormatado = String(d).padStart(2, "0");
+      const opt = document.createElement("option");
+      opt.value = diaFormatado;
+      opt.textContent = diaFormatado;
+      selectDia.appendChild(opt);
     }
 
-    async function carregarModeloCartao() {
-      try {
-        const snap = await getDoc(configCartaoRef);
-        if (snap.exists() && snap.data().mensagem) {
-          modeloAtual = snap.data().mensagem;
-        }
-      } catch (err) {
-        console.error("Erro ao carregar modelo do cartão:", err);
-      }
-      textoCartaoEl.value = modeloAtual;
-      atualizarPreview();
+    const nomesMeses = {
+      "01": "Janeiro", "02": "Fevereiro", "03": "Março", "04": "Abril",
+      "05": "Maio", "06": "Junho", "07": "Julho", "08": "Agosto",
+      "09": "Setembro", "10": "Outubro", "11": "Novembro", "12": "Dezembro"
+    };
+
+    function mostrarStatus(el, mensagem, tipo) {
+      el.textContent = mensagem;
+      el.className = `status ${tipo}`;
     }
-
-    textoCartaoEl.addEventListener("input", atualizarPreview);
-
-    btnSalvarCartao.addEventListener("click", async () => {
-      const novoTexto = textoCartaoEl.value.trim();
-      if (!novoTexto) {
-        statusCartao.textContent = "Digite uma mensagem para o cartão.";
-        statusCartao.className = "status erro";
-        return;
-      }
-
-      btnSalvarCartao.disabled = true;
-      btnSalvarCartao.textContent = "Salvando modelo...";
-
-      try {
-        await setDoc(configCartaoRef, {
-          mensagem: novoTexto,
-          atualizadoEm: new Date().toISOString()
-        });
-        modeloAtual = novoTexto;
-        statusCartao.textContent = "Modelo do cartão salvo com sucesso!";
-        statusCartao.className = "status ok";
-      } catch (err) {
-        console.error(err);
-        statusCartao.textContent = "Erro ao salvar modelo. Verifique as regras do Firestore.";
-        statusCartao.className = "status erro";
-      } finally {
-        btnSalvarCartao.disabled = false;
-        btnSalvarCartao.textContent = "Salvar Modelo do Cartão";
-      }
-    });
-
-    function normalizarTelefoneBR(telefoneRaw) {
-      const somenteDigitos = telefoneRaw.replace(/\D/g, "");
-      if (somenteDigitos.startsWith("55") && somenteDigitos.length >= 12) {
-        return somenteDigitos;
-      }
-      return "55" + somenteDigitos;
-    }
-
-    function formatarDataBR(dataISO) {
-      const partes = dataISO.split("-");
-      if (partes.length !== 3) return dataISO;
-      return `${partes[2]}/${partes[1]}/${partes[0]}`;
-    }
-
-    function obterMesDiaHoje() {
-      const hoje = new Date();
-      const mes = String(hoje.getMonth() + 1).padStart(2, "0");
-      const dia = String(hoje.getDate()).padStart(2, "0");
-      return `${mes}-${dia}`;
-    }
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      statusMsg.textContent = "";
-      statusMsg.className = "status";
-
-      const nome = document.getElementById("nome").value.trim();
-      const telefoneDigitado = document.getElementById("telefone").value.trim();
-      const endereco = document.getElementById("endereco").value.trim();
-      const dataNascimento = document.getElementById("dataNascimento").value;
-
-      const telefoneWhatsApp = normalizarTelefoneBR(telefoneDigitado);
-
-      if (!nome || telefoneWhatsApp.length < 12 || !endereco || !dataNascimento) {
-        statusMsg.textContent = "Preencha todos os campos corretamente (com DDD).";
-        statusMsg.classList.add("erro");
-        return;
-      }
-
-      const [, mes, dia] = dataNascimento.split("-");
-      const mesDia = `${mes}-${dia}`;
-
-      btnSalvar.disabled = true;
-      btnSalvar.textContent = "Salvando...";
-
-      try {
-        await addDoc(colecaoRef, {
-          nome,
-          telefone: telefoneWhatsApp,
-          telefoneOriginal: telefoneDigitado,
-          endereco,
-          dataNascimento,
-          mesDia,
-          dia,
-          mes,
-          criadoEm: new Date().toISOString()
-        });
-
-        statusMsg.textContent = "Cadastro salvo com sucesso!";
-        statusMsg.classList.add("ok");
-        form.reset();
-      } catch (err) {
-        console.error(err);
-        statusMsg.textContent = "Erro ao salvar no Firebase. Verifique as regras do Firestore.";
-        statusMsg.classList.add("erro");
-      } finally {
-        btnSalvar.disabled = false;
-        btnSalvar.textContent = "Salvar Cadastro";
-      }
-    });
 
     function escapeHTML(str = "") {
       return String(str)
@@ -438,53 +499,369 @@
         .replace(/"/g, "&quot;");
     }
 
-    const q = query(colecaoRef, orderBy("criadoEm", "desc"));
-    onSnapshot(q, (snapshot) => {
-      totalCadastros.textContent = snapshot.size;
+    function normalizarTelefoneBR(telefoneRaw) {
+      const digitos = telefoneRaw.replace(/\D/g, "");
+      if (digitos.startsWith("55") && digitos.length >= 12) return digitos;
+      return "55" + digitos;
+    }
 
-      if (snapshot.empty) {
-        listaCadastros.innerHTML = "<p>Nenhum cadastro encontrado ainda.</p>";
+    function comTimeout(promise, ms = 12000) {
+      return Promise.race([
+        promise,
+        new Promise((_, reject) =>
+          setTimeout(() => reject(new Error("Tempo limite excedido ao conectar no Firebase. Verifique o firebaseConfig e as Regras do Firestore.")), ms)
+        )
+      ]);
+    }
+
+    const statusCadastro = document.getElementById("statusCadastro");
+    const statusModelo = document.getElementById("statusModelo");
+
+    // Verifica se o usuário esqueceu de colar o firebaseConfig
+    if (firebaseConfig.apiKey === "SUA_API_KEY" || !firebaseConfig.projectId || firebaseConfig.projectId === "SEU_PROJETO") {
+      mostrarStatus(
+        statusCadastro,
+        "ATENÇÃO: Você ainda precisa colar os dados reais do seu firebaseConfig dentro do arquivo index.html.",
+        "erro"
+      );
+    }
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const colAniversariantes = collection(db, "aniversariantes");
+    const colModelos = collection(db, "modelos_cartao");
+
+    // =========================================================================
+    // CADASTRO DE ANIVERSARIANTE (DIA E MÊS)
+    // =========================================================================
+    const cadastroForm = document.getElementById("cadastroForm");
+    const btnSalvarCadastro = document.getElementById("btnSalvarCadastro");
+
+    cadastroForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusCadastro.className = "status";
+
+      const nome = document.getElementById("nome").value.trim();
+      const telefoneDigitado = document.getElementById("telefone").value.trim();
+      const endereco = document.getElementById("endereco").value.trim();
+      const dia = document.getElementById("diaAniversario").value;
+      const mes = document.getElementById("mesAniversario").value;
+      const telefone = normalizarTelefoneBR(telefoneDigitado);
+
+      if (!nome || telefone.length < 12 || !endereco || !dia || !mes) {
+        mostrarStatus(statusCadastro, "Preencha todos os campos corretamente (incluindo DDD, dia e mês).", "erro");
         return;
       }
 
-      const mesDiaHoje = obterMesDiaHoje();
-      listaCadastros.innerHTML = "";
+      const mesDia = `${mes}-${dia}`;
 
-      snapshot.forEach((docSnap) => {
-        const d = docSnap.data();
-        const ehHoje = d.mesDia === mesDiaHoje;
-        const mensagemPronta = (textoCartaoEl.value || modeloAtual).replace(/\{nome\}/gi, d.nome);
-        const linkWhatsApp = `https://wa.me/${encodeURIComponent(d.telefone)}?text=${encodeURIComponent(mensagemPronta)}`;
+      btnSalvarCadastro.disabled = true;
+      btnSalvarCadastro.textContent = "Salvando...";
 
-        const div = document.createElement("div");
-        div.className = ehHoje ? "lista-item hoje" : "lista-item";
-        div.innerHTML = `
-          ${ehHoje ? '<div class="badge-hoje">🎂 ANIVERSARIANTE DE HOJE</div>' : ""}
-          <strong>${escapeHTML(d.nome)}</strong>
-          <span>WhatsApp: +${escapeHTML(d.telefone)}</span>
-          <span>Endereço: ${escapeHTML(d.endereco)}</span>
-          <span>Aniversário: ${escapeHTML(formatarDataBR(d.dataNascimento))}</span>
-          <div class="acoes">
-            <a class="btn-mini btn-whats" href="${linkWhatsApp}" target="_blank" rel="noopener noreferrer">
-              Enviar cartão no WhatsApp
-            </a>
-            <button type="button" class="btn-mini btn-excluir" data-id="${docSnap.id}">
-              Excluir
-            </button>
-          </div>
-        `;
+      try {
+        await comTimeout(
+          addDoc(colAniversariantes, {
+            nome,
+            telefone,
+            telefoneOriginal: telefoneDigitado,
+            endereco,
+            dia,
+            mes,
+            mesDia,
+            ultimoEnvioAno: "",
+            ultimoEnvioEm: "",
+            criadoEm: new Date().toISOString()
+          })
+        );
 
-        div.querySelector(".btn-excluir").addEventListener("click", async () => {
-          if (confirm(`Deseja realmente excluir o cadastro de ${d.nome}?`)) {
-            await deleteDoc(doc(db, "aniversariantes", docSnap.id));
-          }
-        });
-
-        listaCadastros.appendChild(div);
-      });
+        mostrarStatus(statusCadastro, `Cadastro de ${nome} (${dia}/${mes}) salvo com sucesso!`, "ok");
+        cadastroForm.reset();
+      } catch (err) {
+        console.error("Erro ao salvar cadastro:", err);
+        mostrarStatus(statusCadastro, `Erro ao salvar: ${err.message}`, "erro");
+      } finally {
+        btnSalvarCadastro.disabled = false;
+        btnSalvarCadastro.textContent = "Salvar Cadastro";
+      }
     });
 
-    await carregarModeloCartao();
+    // =========================================================================
+    // MODELOS DE CARTÃO (MÚLTIPLAS OPÇÕES + IMAGEM/VÍDEO)
+    // =========================================================================
+    const tipoMidiaSelect = document.getElementById("tipoMidia");
+    const grupoMidia = document.getElementById("grupoMidia");
+
+    tipoMidiaSelect.addEventListener("change", () => {
+      grupoMidia.style.display = tipoMidiaSelect.value === "nenhuma" ? "none" : "block";
+    });
+
+    async function uploadArquivoCloudinary(file, tipo) {
+      if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_UPLOAD_PRESET) {
+        throw new Error("Para enviar arquivo direto do aparelho, configure CLOUDINARY_CLOUD_NAME e CLOUDINARY_UPLOAD_PRESET no código, ou cole o link direto da imagem/vídeo no campo URL.");
+      }
+
+      const resourceType = tipo === "video" ? "video" : "image";
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/${resourceType}/upload`, {
+        method: "POST",
+        body: formData
+      });
+
+      if (!res.ok) {
+        throw new Error("Falha ao enviar arquivo de mídia para o Cloudinary.");
+      }
+
+      const data = await res.json();
+      return data.secure_url;
+    }
+
+    const modeloForm = document.getElementById("modeloForm");
+    const btnSalvarModelo = document.getElementById("btnSalvarModelo");
+
+    modeloForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusModelo.className = "status";
+
+      const titulo = document.getElementById("tituloModelo").value.trim();
+      const tipoMidia = document.getElementById("tipoMidia").value;
+      const urlMidiaDigitada = document.getElementById("urlMidia").value.trim();
+      const arquivoMidia = document.getElementById("arquivoMidia").files[0];
+      const texto = document.getElementById("textoModelo").value.trim();
+      const ativo = document.getElementById("definirComoAtivo").checked;
+
+      if (!titulo || !texto) {
+        mostrarStatus(statusModelo, "Preencha o nome do modelo e a mensagem do cartão.", "erro");
+        return;
+      }
+
+      btnSalvarModelo.disabled = true;
+      btnSalvarModelo.textContent = "Salvando modelo...";
+
+      try {
+        let midiaUrl = "";
+
+        if (tipoMidia !== "nenhuma") {
+          if (arquivoMidia) {
+            midiaUrl = await uploadArquivoCloudinary(arquivoMidia, tipoMidia);
+          } else if (urlMidiaDigitada) {
+            midiaUrl = urlMidiaDigitada;
+          } else {
+            throw new Error("Informe o link da imagem/vídeo ou selecione um arquivo.");
+          }
+        }
+
+        // Se este modelo for marcado como ativo, desativa os anteriores
+        if (ativo) {
+          const existentes = await comTimeout(getDocs(colModelos));
+          for (const item of existentes.docs) {
+            if (item.data().ativo) {
+              await updateDoc(doc(db, "modelos_cartao", item.id), { ativo: false });
+            }
+          }
+        }
+
+        await comTimeout(
+          addDoc(colModelos, {
+            titulo,
+            tipoMidia,
+            midiaUrl,
+            texto,
+            ativo,
+            criadoEm: new Date().toISOString()
+          })
+        );
+
+        mostrarStatus(statusModelo, "Modelo de cartão salvo com sucesso!", "ok");
+        modeloForm.reset();
+        grupoMidia.style.display = "none";
+      } catch (err) {
+        console.error("Erro ao salvar modelo:", err);
+        mostrarStatus(statusModelo, `Erro ao salvar modelo: ${err.message}`, "erro");
+      } finally {
+        btnSalvarModelo.disabled = false;
+        btnSalvarModelo.textContent = "Salvar Modelo de Cartão";
+      }
+    });
+
+    const listaModelosEl = document.getElementById("listaModelos");
+    onSnapshot(
+      query(colModelos, orderBy("criadoEm", "desc")),
+      (snapshot) => {
+        if (snapshot.empty) {
+          listaModelosEl.innerHTML = "<p>Nenhum modelo de cartão salvo ainda.</p>";
+          return;
+        }
+
+        listaModelosEl.innerHTML = "";
+        snapshot.forEach((docSnap) => {
+          const m = docSnap.data();
+          const div = document.createElement("div");
+          div.className = `lista-item ${m.ativo ? "ativo-card" : ""}`;
+
+          let midiaHTML = "";
+          if (m.tipoMidia === "imagem" && m.midiaUrl) {
+            midiaHTML = `<div class="midia-preview"><img src="${escapeHTML(m.midiaUrl)}" alt="Prévia do cartão" /></div>`;
+          } else if (m.tipoMidia === "video" && m.midiaUrl) {
+            midiaHTML = `<div class="midia-preview"><video src="${escapeHTML(m.midiaUrl)}" controls></video></div>`;
+          }
+
+          div.innerHTML = `
+            <div class="item-header">
+              <strong>${escapeHTML(m.titulo)}</strong>
+              <div>
+                ${m.ativo ? '<span class="badge badge-ativo">ATIVO PARA ENVIO</span>' : ""}
+                <span class="badge" style="background:#e5e7eb;">Mídia: ${escapeHTML(m.tipoMidia || "nenhuma")}</span>
+              </div>
+            </div>
+            <p style="white-space: pre-line;">${escapeHTML(m.texto)}</p>
+            ${midiaHTML}
+            <div class="acoes-item">
+              ${!m.ativo ? `<button type="button" class="btn-sm btn-azul" data-ativar="${docSnap.id}">Ativar este cartão</button>` : ""}
+              <button type="button" class="btn-sm btn-vermelho" data-excluir-modelo="${docSnap.id}">Excluir</button>
+            </div>
+          `;
+          listaModelosEl.appendChild(div);
+        });
+
+        listaModelosEl.querySelectorAll("[data-ativar]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const idAlvo = btn.getAttribute("data-ativar");
+            const todos = await getDocs(colModelos);
+            for (const d of todos.docs) {
+              await updateDoc(doc(db, "modelos_cartao", d.id), { ativo: d.id === idAlvo });
+            }
+          });
+        });
+
+        listaModelosEl.querySelectorAll("[data-excluir-modelo]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            if (!confirm("Deseja excluir este modelo de cartão?")) return;
+            await deleteDoc(doc(db, "modelos_cartao", btn.getAttribute("data-excluir-modelo")));
+          });
+        });
+      },
+      (err) => {
+        listaModelosEl.innerHTML = `<p style="color:#dc2626;">Erro ao carregar modelos: ${escapeHTML(err.message)}</p>`;
+      }
+    );
+
+    // =========================================================================
+    // CADASTROS SALVOS + FILTROS + ALERTA DE JÁ ENVIADO
+    // =========================================================================
+    const listaCadastrosEl = document.getElementById("listaCadastros");
+    const filtroBusca = document.getElementById("filtroBusca");
+    const filtroMes = document.getElementById("filtroMes");
+    const filtroStatus = document.getElementById("filtroStatus");
+
+    const anoAtual = String(new Date().getFullYear());
+    let todosCadastros = [];
+
+    function jaFoiEnviadoEsteAno(item) {
+      return String(item.ultimoEnvioAno || "") === anoAtual;
+    }
+
+    function formatarDataHoraBR(iso) {
+      if (!iso) return "";
+      const dt = new Date(iso);
+      if (isNaN(dt.getTime())) return iso;
+      return dt.toLocaleString("pt-BR");
+    }
+
+    function renderizarCadastros() {
+      const termo = filtroBusca.value.trim().toLowerCase();
+      const mesSel = filtroMes.value;
+      const statusSel = filtroStatus.value;
+
+      const totalGeral = todosCadastros.length;
+      const totalEnviados = todosCadastros.filter(jaFoiEnviadoEsteAno).length;
+      const totalPendentes = totalGeral - totalEnviados;
+
+      document.getElementById("contTotal").textContent = `Total: ${totalGeral}`;
+      document.getElementById("contEnviados").textContent = `Já enviados (${anoAtual}): ${totalEnviados}`;
+      document.getElementById("contPendentes").textContent = `Pendentes: ${totalPendentes}`;
+
+      const filtrados = todosCadastros.filter((c) => {
+        const enviado = jaFoiEnviadoEsteAno(c);
+        if (statusSel === "enviado" && !enviado) return false;
+        if (statusSel === "pendente" && enviado) return false;
+        if (mesSel && c.mes !== mesSel) return false;
+
+        if (termo) {
+          const textoBusca = `${c.nome} ${c.telefone} ${c.endereco}`.toLowerCase();
+          if (!textoBusca.includes(termo)) return false;
+        }
+        return true;
+      });
+
+      if (filtrados.length === 0) {
+        listaCadastrosEl.innerHTML = "<p>Nenhum cadastro encontrado com os filtros selecionados.</p>";
+        return;
+      }
+
+      listaCadastrosEl.innerHTML = "";
+      filtrados.forEach((c) => {
+        const enviado = jaFoiEnviadoEsteAno(c);
+        const div = document.createElement("div");
+        div.className = "lista-item";
+
+        const badgeEnvio = enviado
+          ? `<span class="badge badge-enviado">✓ Cartão já enviado em ${anoAtual}${c.ultimoEnvioEm ? " (" + escapeHTML(formatarDataHoraBR(c.ultimoEnvioEm)) + ")" : ""}</span>`
+          : `<span class="badge badge-pendente">⏳ Aguardando aniversário (${escapeHTML(c.dia)}/${escapeHTML(c.mes)})</span>`;
+
+        div.innerHTML = `
+          <div class="item-header">
+            <strong>${escapeHTML(c.nome)}</strong>
+            ${badgeEnvio}
+          </div>
+          <p><strong>Aniversário:</strong> ${escapeHTML(c.dia)} de ${escapeHTML(nomesMeses[c.mes] || c.mes)} (${escapeHTML(c.dia)}/${escapeHTML(c.mes)})</p>
+          <p><strong>WhatsApp:</strong> +${escapeHTML(c.telefone)}</p>
+          <p><strong>Endereço:</strong> ${escapeHTML(c.endereco)}</p>
+          <div class="acoes-item">
+            <button type="button" class="btn-sm ${enviado ? "btn-cinza" : "btn-azul"}" data-toggle-envio="${c.id}" data-enviado="${enviado ? "1" : "0"}">
+              ${enviado ? "Desmarcar envio" : "Marcar como enviado"}
+            </button>
+            <button type="button" class="btn-sm btn-vermelho" data-excluir-cadastro="${c.id}">Excluir</button>
+          </div>
+        `;
+        listaCadastrosEl.appendChild(div);
+      });
+
+      listaCadastrosEl.querySelectorAll("[data-toggle-envio]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-toggle-envio");
+          const jaEnviado = btn.getAttribute("data-enviado") === "1";
+          await updateDoc(doc(db, "aniversariantes", id), {
+            ultimoEnvioAno: jaEnviado ? "" : anoAtual,
+            ultimoEnvioEm: jaEnviado ? "" : new Date().toISOString()
+          });
+        });
+      });
+
+      listaCadastrosEl.querySelectorAll("[data-excluir-cadastro]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (!confirm("Deseja excluir este cadastro?")) return;
+          await deleteDoc(doc(db, "aniversariantes", btn.getAttribute("data-excluir-cadastro")));
+        });
+      });
+    }
+
+    filtroBusca.addEventListener("input", renderizarCadastros);
+    filtroMes.addEventListener("change", renderizarCadastros);
+    filtroStatus.addEventListener("change", renderizarCadastros);
+
+    onSnapshot(
+      query(colAniversariantes, orderBy("criadoEm", "desc")),
+      (snapshot) => {
+        todosCadastros = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderizarCadastros();
+      },
+      (err) => {
+        listaCadastrosEl.innerHTML = `<p style="color:#dc2626;">Erro ao carregar cadastros: ${escapeHTML(err.message)}</p>`;
+      }
+    );
   </script>
 </body>
 </html>
