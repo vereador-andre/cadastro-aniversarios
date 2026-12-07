@@ -361,7 +361,7 @@
             </div>
 
             <div class="form-group">
-              <label for="arquivoMidia">Ou envie do celular/computador (Cloudinary)</label>
+              <label for="arquivoMidia">Ou envie do celular/computador</label>
               <input type="file" id="arquivoMidia" accept="image/*,video/*" />
             </div>
           </div>
@@ -454,23 +454,18 @@
       deleteDoc
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // =========================================================================
-    // 1. SUBSTITUA PELOS DADOS REAIS DO SEU PROJETO FIREBASE
-    // =========================================================================
     const firebaseConfig = {
-      apiKey: "SUA_API_KEY",
-      authDomain: "SEU_PROJETO.firebaseapp.com",
-      projectId: "SEU_PROJETO",
-      storageBucket: "SEU_PROJETO.appspot.com",
-      messagingSenderId: "SEU_SENDER_ID",
-      appId: "SEU_APP_ID"
+      apiKey: "AIzaSyDqOglt43AdlGjgoH_wPTpbIyWylrlXxt0",
+      authDomain: "aniversarios-63eda.firebaseapp.com",
+      projectId: "aniversarios-63eda",
+      storageBucket: "aniversarios-63eda.firebasestorage.app",
+      messagingSenderId: "365639625427",
+      appId: "1:365639625427:web:48b2f3d32ac972dc4ac226"
     };
 
-    // (Opcional) Se quiser fazer upload direto de arquivo de imagem/vídeo do aparelho:
-    const CLOUDINARY_CLOUD_NAME = ""; // Ex.: "seu-cloud-name"
-    const CLOUDINARY_UPLOAD_PRESET = ""; // Ex.: "seu-upload-preset"
+    const CLOUDINARY_CLOUD_NAME = "msmmf5hk";
+    const CLOUDINARY_UPLOAD_PRESET = "zjocfioq";
 
-    // Preenche os dias de 01 a 31 no select
     const selectDia = document.getElementById("diaAniversario");
     for (let d = 1; d <= 31; d++) {
       const diaFormatado = String(d).padStart(2, "0");
@@ -509,22 +504,13 @@
       return Promise.race([
         promise,
         new Promise((_, reject) =>
-          setTimeout(() => reject(new Error("Tempo limite excedido ao conectar no Firebase. Verifique o firebaseConfig e as Regras do Firestore.")), ms)
+          setTimeout(() => reject(new Error("Tempo limite excedido ao conectar no Firebase. Verifique se o Firestore Database está criado e com regras liberadas.")), ms)
         )
       ]);
     }
 
     const statusCadastro = document.getElementById("statusCadastro");
     const statusModelo = document.getElementById("statusModelo");
-
-    // Verifica se o usuário esqueceu de colar o firebaseConfig
-    if (firebaseConfig.apiKey === "SUA_API_KEY" || !firebaseConfig.projectId || firebaseConfig.projectId === "SEU_PROJETO") {
-      mostrarStatus(
-        statusCadastro,
-        "ATENÇÃO: Você ainda precisa colar os dados reais do seu firebaseConfig dentro do arquivo index.html.",
-        "erro"
-      );
-    }
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
@@ -597,7 +583,7 @@
 
     async function uploadArquivoCloudinary(file, tipo) {
       if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_UPLOAD_PRESET) {
-        throw new Error("Para enviar arquivo direto do aparelho, configure CLOUDINARY_CLOUD_NAME e CLOUDINARY_UPLOAD_PRESET no código, ou cole o link direto da imagem/vídeo no campo URL.");
+        throw new Error("Configure o Cloudinary ou cole o link direto da imagem/vídeo no campo URL.");
       }
 
       const resourceType = tipo === "video" ? "video" : "image";
@@ -653,7 +639,6 @@
           }
         }
 
-        // Se este modelo for marcado como ativo, desativa os anteriores
         if (ativo) {
           const existentes = await comTimeout(getDocs(colModelos));
           for (const item of existentes.docs) {
