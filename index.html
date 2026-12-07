@@ -124,9 +124,17 @@
     }
 
     .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.82rem;
+      padding: 7px 11px;
+      font-size: 0.83rem;
       border-radius: 6px;
+    }
+
+    .btn-whatsapp {
+      background-color: #16a34a;
+      color: #ffffff;
+    }
+    .btn-whatsapp:hover {
+      background-color: #15803d;
     }
 
     .btn-azul {
@@ -148,6 +156,22 @@
     }
     .btn-vermelho:hover {
       background-color: #b91c1c;
+    }
+
+    .file-picker-box {
+      border: 2px dashed #93c5fd;
+      background: #f0f9ff;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 8px;
+    }
+
+    .file-nome {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #1e3a8a;
+      font-weight: bold;
+      word-break: break-all;
     }
 
     .status {
@@ -331,40 +355,54 @@
       </form>
     </div>
 
-    <!-- BLOCO 2: MODELOS DE CARTÃO (MÚLTIPLAS OPÇÕES + IMAGEM/VÍDEO) -->
+    <!-- BLOCO 2: MODELOS DE CARTÃO (MÚLTIPLAS OPÇÕES + FOTO OU VÍDEO DO APARELHO/LINK) -->
     <div class="card">
       <h2>Modelos de Cartão de Aniversário</h2>
-      <p class="subtitle">Crie vários modelos com texto, imagem ou vídeo. Use <strong>{nome}</strong> para inserir automaticamente o nome do aniversariante. Marque qual modelo ficará <strong>Ativo</strong> para o envio automático.</p>
+      <p class="subtitle">Crie vários modelos com texto, foto ou vídeo. Use <strong>{nome}</strong> para inserir automaticamente o nome do aniversariante. Marque qual modelo ficará <strong>Ativo</strong>.</p>
 
       <form id="modeloForm">
         <div class="grid-2">
           <div class="form-group">
             <label for="tituloModelo">Nome do modelo *</label>
-            <input type="text" id="tituloModelo" placeholder="Ex.: Cartão Oficial com Vídeo" required />
+            <input type="text" id="tituloModelo" placeholder="Ex.: Cartão Especial com Foto/Vídeo" required />
           </div>
 
           <div class="form-group">
-            <label for="tipoMidia">Mídia do cartão (opcional)</label>
+            <label for="tipoMidia">Mídia do cartão</label>
             <select id="tipoMidia">
-              <option value="nenhuma">Apenas texto (sem imagem/vídeo)</option>
-              <option value="imagem">Imagem (Foto / Arte)</option>
+              <option value="nenhuma">Apenas texto (sem foto ou vídeo)</option>
+              <option value="imagem">Foto / Imagem</option>
               <option value="video">Vídeo</option>
             </select>
           </div>
         </div>
 
         <div id="grupoMidia" style="display: none;">
-          <div class="grid-2">
-            <div class="form-group">
-              <label for="urlMidia">Link direto da imagem ou vídeo (URL)</label>
-              <input type="url" id="urlMidia" placeholder="https://exemplo.com/cartao.jpg ou .mp4" />
-            </div>
+          <div class="form-group">
+            <label for="origemMidia">De onde você quer pegar a foto ou o vídeo?</label>
+            <select id="origemMidia">
+              <option value="arquivo">Pegar dos próprios arquivos do computador ou celular</option>
+              <option value="url">Colar link direto da internet (URL)</option>
+            </select>
+          </div>
 
-            <div class="form-group">
-              <label for="arquivoMidia">Ou envie do celular/computador</label>
-              <input type="file" id="arquivoMidia" accept="image/*,video/*" />
+          <div id="blocoArquivoLocal" class="form-group">
+            <div class="file-picker-box">
+              <label for="arquivoMidia" id="labelArquivoMidia">Escolher foto ou vídeo do aparelho</label>
+              <button type="button" id="btnEscolherArquivo" class="btn-sm btn-azul" style="margin-top: 4px;">
+                Selecionar arquivo do dispositivo
+              </button>
+              <input type="file" id="arquivoMidia" style="display: none;" />
+              <div id="nomeArquivoSelecionado" class="file-nome">Nenhum arquivo selecionado.</div>
             </div>
           </div>
+
+          <div id="blocoUrlMidia" class="form-group" style="display: none;">
+            <label for="urlMidia">Link direto da foto ou vídeo (URL)</label>
+            <input type="url" id="urlMidia" placeholder="https://exemplo.com/cartao.jpg ou .mp4" />
+          </div>
+
+          <div id="previewNovoModelo" class="midia-preview" style="display: none;"></div>
         </div>
 
         <div class="form-group">
@@ -375,7 +413,7 @@
         <div class="form-group">
           <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
             <input type="checkbox" id="definirComoAtivo" style="width: auto;" checked />
-            Definir este modelo como o cartão ativo para os próximos envios
+            Definir este modelo como o cartão ativo para os envios
           </label>
         </div>
 
@@ -389,7 +427,7 @@
       </div>
     </div>
 
-    <!-- BLOCO 3: CADASTROS SALVOS COM FILTROS E ALERTA DE ENVIO -->
+    <!-- BLOCO 3: CADASTROS SALVOS COM FILTROS, ALERTA DE ENVIO E BOTÃO WHATSAPP -->
     <div class="card">
       <h2>Cadastros Salvos</h2>
 
@@ -434,6 +472,7 @@
         </div>
       </div>
 
+      <div id="statusEnvioLista" class="status"></div>
       <div id="listaCadastros">Carregando cadastros...</div>
     </div>
 
@@ -504,13 +543,14 @@
       return Promise.race([
         promise,
         new Promise((_, reject) =>
-          setTimeout(() => reject(new Error("Tempo limite excedido ao conectar no Firebase. Verifique se o Firestore Database está criado e com regras liberadas.")), ms)
+          setTimeout(() => reject(new Error("Tempo limite excedido ao conectar no Firebase. Verifique o Firestore Database e as Regras.")), ms)
         )
       ]);
     }
 
     const statusCadastro = document.getElementById("statusCadastro");
     const statusModelo = document.getElementById("statusModelo");
+    const statusEnvioLista = document.getElementById("statusEnvioLista");
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
@@ -518,7 +558,7 @@
     const colModelos = collection(db, "modelos_cartao");
 
     // =========================================================================
-    // CADASTRO DE ANIVERSARIANTE (DIA E MÊS)
+    // 1. CADASTRO DE ANIVERSARIANTE (DIA E MÊS)
     // =========================================================================
     const cadastroForm = document.getElementById("cadastroForm");
     const btnSalvarCadastro = document.getElementById("btnSalvarCadastro");
@@ -572,18 +612,117 @@
     });
 
     // =========================================================================
-    // MODELOS DE CARTÃO (MÚLTIPLAS OPÇÕES + IMAGEM/VÍDEO)
+    // 2. MODELOS DE CARTÃO (ARQUIVOS DO APARELHO OU LINK + IMAGEM/VÍDEO)
     // =========================================================================
     const tipoMidiaSelect = document.getElementById("tipoMidia");
+    const origemMidiaSelect = document.getElementById("origemMidia");
     const grupoMidia = document.getElementById("grupoMidia");
+    const blocoArquivoLocal = document.getElementById("blocoArquivoLocal");
+    const blocoUrlMidia = document.getElementById("blocoUrlMidia");
+    const labelArquivoMidia = document.getElementById("labelArquivoMidia");
+    const btnEscolherArquivo = document.getElementById("btnEscolherArquivo");
+    const arquivoMidiaInput = document.getElementById("arquivoMidia");
+    const nomeArquivoSelecionado = document.getElementById("nomeArquivoSelecionado");
+    const urlMidiaInput = document.getElementById("urlMidia");
+    const previewNovoModelo = document.getElementById("previewNovoModelo");
+
+    let blobUrlPreviewAtual = "";
+
+    function atualizarInterfaceMidia() {
+      const tipo = tipoMidiaSelect.value;
+      const origem = origemMidiaSelect.value;
+
+      if (tipo === "nenhuma") {
+        grupoMidia.style.display = "none";
+        previewNovoModelo.style.display = "none";
+        return;
+      }
+
+      grupoMidia.style.display = "block";
+      arquivoMidiaInput.accept = tipo === "video" ? "video/*" : "image/*";
+      labelArquivoMidia.textContent =
+        tipo === "video"
+          ? "Escolher vídeo dos arquivos do computador ou celular"
+          : "Escolher foto ou imagem dos arquivos do computador ou celular";
+
+      if (origem === "arquivo") {
+        blocoArquivoLocal.style.display = "block";
+        blocoUrlMidia.style.display = "none";
+      } else {
+        blocoArquivoLocal.style.display = "none";
+        blocoUrlMidia.style.display = "block";
+      }
+
+      atualizarPreviewNovoModelo();
+    }
+
+    function atualizarPreviewNovoModelo() {
+      const tipo = tipoMidiaSelect.value;
+      const origem = origemMidiaSelect.value;
+      const arquivo = arquivoMidiaInput.files[0];
+      const urlDigitada = urlMidiaInput.value.trim();
+
+      if (blobUrlPreviewAtual) {
+        URL.revokeObjectURL(blobUrlPreviewAtual);
+        blobUrlPreviewAtual = "";
+      }
+
+      if (tipo === "nenhuma") {
+        previewNovoModelo.style.display = "none";
+        previewNovoModelo.innerHTML = "";
+        return;
+      }
+
+      let srcPreview = "";
+      if (origem === "arquivo" && arquivo) {
+        blobUrlPreviewAtual = URL.createObjectURL(arquivo);
+        srcPreview = blobUrlPreviewAtual;
+      } else if (origem === "url" && urlDigitada) {
+        srcPreview = urlDigitada;
+      }
+
+      if (!srcPreview) {
+        previewNovoModelo.style.display = "none";
+        previewNovoModelo.innerHTML = "";
+        return;
+      }
+
+      previewNovoModelo.style.display = "block";
+      if (tipo === "video") {
+        previewNovoModelo.innerHTML = `<video src="${escapeHTML(srcPreview)}" controls></video>`;
+      } else {
+        previewNovoModelo.innerHTML = `<img src="${escapeHTML(srcPreview)}" alt="Prévia da mídia" />`;
+      }
+    }
 
     tipoMidiaSelect.addEventListener("change", () => {
-      grupoMidia.style.display = tipoMidiaSelect.value === "nenhuma" ? "none" : "block";
+      arquivoMidiaInput.value = "";
+      nomeArquivoSelecionado.textContent = "Nenhum arquivo selecionado.";
+      atualizarInterfaceMidia();
     });
+
+    origemMidiaSelect.addEventListener("change", atualizarInterfaceMidia);
+
+    btnEscolherArquivo.addEventListener("click", () => {
+      arquivoMidiaInput.click();
+    });
+
+    arquivoMidiaInput.addEventListener("change", () => {
+      const arquivo = arquivoMidiaInput.files[0];
+      if (arquivo) {
+        const mb = (arquivo.size / (1024 * 1024)).toFixed(2);
+        nomeArquivoSelecionado.textContent = `Arquivo selecionado: ${arquivo.name} (${mb} MB)`;
+      } else {
+        nomeArquivoSelecionado.textContent = "Nenhum arquivo selecionado.";
+      }
+      atualizarPreviewNovoModelo();
+    });
+
+    urlMidiaInput.addEventListener("input", atualizarPreviewNovoModelo);
 
     async function uploadArquivoCloudinary(file, tipo) {
       if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_UPLOAD_PRESET) {
-        throw new Error("Configure o Cloudinary ou cole o link direto da imagem/vídeo no campo URL.");
+        throw new Error("Configure o Cloudinary para enviar arquivos locais ou escolha a opção de link (URL).");
       }
 
       const resourceType = tipo === "video" ? "video" : "image";
@@ -597,7 +736,8 @@
       });
 
       if (!res.ok) {
-        throw new Error("Falha ao enviar arquivo de mídia para o Cloudinary.");
+        const erroTexto = await res.text();
+        throw new Error(`Falha ao enviar arquivo (${res.status}): ${erroTexto}`);
       }
 
       const data = await res.json();
@@ -606,15 +746,17 @@
 
     const modeloForm = document.getElementById("modeloForm");
     const btnSalvarModelo = document.getElementById("btnSalvarModelo");
+    let todosModelos = [];
 
     modeloForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       statusModelo.className = "status";
 
       const titulo = document.getElementById("tituloModelo").value.trim();
-      const tipoMidia = document.getElementById("tipoMidia").value;
-      const urlMidiaDigitada = document.getElementById("urlMidia").value.trim();
-      const arquivoMidia = document.getElementById("arquivoMidia").files[0];
+      const tipoMidia = tipoMidiaSelect.value;
+      const origemMidia = origemMidiaSelect.value;
+      const urlMidiaDigitada = urlMidiaInput.value.trim();
+      const arquivoMidia = arquivoMidiaInput.files[0];
       const texto = document.getElementById("textoModelo").value.trim();
       const ativo = document.getElementById("definirComoAtivo").checked;
 
@@ -624,18 +766,22 @@
       }
 
       btnSalvarModelo.disabled = true;
-      btnSalvarModelo.textContent = "Salvando modelo...";
+      btnSalvarModelo.textContent = arquivoMidia ? "Enviando arquivo..." : "Salvando modelo...";
 
       try {
         let midiaUrl = "";
 
         if (tipoMidia !== "nenhuma") {
-          if (arquivoMidia) {
+          if (origemMidia === "arquivo") {
+            if (!arquivoMidia) {
+              throw new Error("Selecione uma foto ou vídeo dos seus arquivos antes de salvar.");
+            }
             midiaUrl = await uploadArquivoCloudinary(arquivoMidia, tipoMidia);
-          } else if (urlMidiaDigitada) {
-            midiaUrl = urlMidiaDigitada;
           } else {
-            throw new Error("Informe o link da imagem/vídeo ou selecione um arquivo.");
+            if (!urlMidiaDigitada) {
+              throw new Error("Informe o link direto da foto ou vídeo.");
+            }
+            midiaUrl = urlMidiaDigitada;
           }
         }
 
@@ -661,7 +807,8 @@
 
         mostrarStatus(statusModelo, "Modelo de cartão salvo com sucesso!", "ok");
         modeloForm.reset();
-        grupoMidia.style.display = "none";
+        nomeArquivoSelecionado.textContent = "Nenhum arquivo selecionado.";
+        atualizarInterfaceMidia();
       } catch (err) {
         console.error("Erro ao salvar modelo:", err);
         mostrarStatus(statusModelo, `Erro ao salvar modelo: ${err.message}`, "erro");
@@ -675,14 +822,15 @@
     onSnapshot(
       query(colModelos, orderBy("criadoEm", "desc")),
       (snapshot) => {
-        if (snapshot.empty) {
+        todosModelos = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+        if (todosModelos.length === 0) {
           listaModelosEl.innerHTML = "<p>Nenhum modelo de cartão salvo ainda.</p>";
           return;
         }
 
         listaModelosEl.innerHTML = "";
-        snapshot.forEach((docSnap) => {
-          const m = docSnap.data();
+        todosModelos.forEach((m) => {
           const div = document.createElement("div");
           div.className = `lista-item ${m.ativo ? "ativo-card" : ""}`;
 
@@ -702,10 +850,11 @@
               </div>
             </div>
             <p style="white-space: pre-line;">${escapeHTML(m.texto)}</p>
+            ${m.midiaUrl ? `<p style="font-size:0.8rem; color:#2563eb; word-break:break-all;">Link da mídia: ${escapeHTML(m.midiaUrl)}</p>` : ""}
             ${midiaHTML}
             <div class="acoes-item">
-              ${!m.ativo ? `<button type="button" class="btn-sm btn-azul" data-ativar="${docSnap.id}">Ativar este cartão</button>` : ""}
-              <button type="button" class="btn-sm btn-vermelho" data-excluir-modelo="${docSnap.id}">Excluir</button>
+              ${!m.ativo ? `<button type="button" class="btn-sm btn-azul" data-ativar="${m.id}">Ativar este cartão</button>` : ""}
+              <button type="button" class="btn-sm btn-vermelho" data-excluir-modelo="${m.id}">Excluir</button>
             </div>
           `;
           listaModelosEl.appendChild(div);
@@ -714,9 +863,8 @@
         listaModelosEl.querySelectorAll("[data-ativar]").forEach((btn) => {
           btn.addEventListener("click", async () => {
             const idAlvo = btn.getAttribute("data-ativar");
-            const todos = await getDocs(colModelos);
-            for (const d of todos.docs) {
-              await updateDoc(doc(db, "modelos_cartao", d.id), { ativo: d.id === idAlvo });
+            for (const m of todosModelos) {
+              await updateDoc(doc(db, "modelos_cartao", m.id), { ativo: m.id === idAlvo });
             }
           });
         });
@@ -734,7 +882,7 @@
     );
 
     // =========================================================================
-    // CADASTROS SALVOS + FILTROS + ALERTA DE JÁ ENVIADO
+    // 3. CADASTROS SALVOS + FILTROS + ALERTA DE ENVIO + ENVIAR PELO WHATSAPP
     // =========================================================================
     const listaCadastrosEl = document.getElementById("listaCadastros");
     const filtroBusca = document.getElementById("filtroBusca");
@@ -753,6 +901,60 @@
       const dt = new Date(iso);
       if (isNaN(dt.getTime())) return iso;
       return dt.toLocaleString("pt-BR");
+    }
+
+    function obterModeloParaEnvio() {
+      return todosModelos.find((m) => m.ativo) || todosModelos[0] || {
+        titulo: "Padrão",
+        tipoMidia: "nenhuma",
+        midiaUrl: "",
+        texto: "🎉 Feliz Aniversário, {nome}! Desejamos um dia cheio de saúde, paz e conquistas!"
+      };
+    }
+
+    function montarTextoFinal(textoModelo, pessoa) {
+      return String(textoModelo || "")
+        .replace(/\{nome\}/gi, pessoa.nome || "")
+        .replace(/\{endereco\}/gi, pessoa.endereco || "");
+    }
+
+    async function enviarParaWhatsAppCadastro(cadastroId) {
+      const pessoa = todosCadastros.find((c) => c.id === cadastroId);
+      if (!pessoa) return;
+
+      if (jaFoiEnviadoEsteAno(pessoa)) {
+        const confirmar = confirm(
+          `Atenção: o cartão para ${pessoa.nome} já foi marcado como enviado em ${anoAtual}. Deseja enviar novamente pelo WhatsApp?`
+        );
+        if (!confirmar) return;
+      }
+
+      const modelo = obterModeloParaEnvio();
+      let textoFinal = montarTextoFinal(modelo.texto, pessoa);
+
+      if (modelo.tipoMidia && modelo.tipoMidia !== "nenhuma" && modelo.midiaUrl) {
+        textoFinal += `\n\n${modelo.midiaUrl}`;
+      }
+
+      const telefoneLimpo = normalizarTelefoneBR(pessoa.telefone);
+      const urlWhatsApp = `https://wa.me/${telefoneLimpo}?text=${encodeURIComponent(textoFinal)}`;
+
+      try {
+        await updateDoc(doc(db, "aniversariantes", pessoa.id), {
+          ultimoEnvioAno: anoAtual,
+          ultimoEnvioEm: new Date().toISOString()
+        });
+
+        mostrarStatus(
+          statusEnvioLista,
+          `WhatsApp aberto para ${pessoa.nome} (+${telefoneLimpo}) usando o modelo "${modelo.titulo}" e marcado como enviado em ${anoAtual}.`,
+          "ok"
+        );
+      } catch (err) {
+        mostrarStatus(statusEnvioLista, `Erro ao atualizar status de envio: ${err.message}`, "erro");
+      }
+
+      window.open(urlWhatsApp, "_blank", "noopener,noreferrer");
     }
 
     function renderizarCadastros() {
@@ -794,7 +996,7 @@
 
         const badgeEnvio = enviado
           ? `<span class="badge badge-enviado">✓ Cartão já enviado em ${anoAtual}${c.ultimoEnvioEm ? " (" + escapeHTML(formatarDataHoraBR(c.ultimoEnvioEm)) + ")" : ""}</span>`
-          : `<span class="badge badge-pendente">⏳ Aguardando aniversário (${escapeHTML(c.dia)}/${escapeHTML(c.mes)})</span>`;
+          : `<span class="badge badge-pendente">⏳ Aguardando envio (${escapeHTML(c.dia)}/${escapeHTML(c.mes)})</span>`;
 
         div.innerHTML = `
           <div class="item-header">
@@ -805,6 +1007,9 @@
           <p><strong>WhatsApp:</strong> +${escapeHTML(c.telefone)}</p>
           <p><strong>Endereço:</strong> ${escapeHTML(c.endereco)}</p>
           <div class="acoes-item">
+            <button type="button" class="btn-sm btn-whatsapp" data-enviar-whatsapp="${c.id}">
+              Enviar pelo WhatsApp
+            </button>
             <button type="button" class="btn-sm ${enviado ? "btn-cinza" : "btn-azul"}" data-toggle-envio="${c.id}" data-enviado="${enviado ? "1" : "0"}">
               ${enviado ? "Desmarcar envio" : "Marcar como enviado"}
             </button>
@@ -812,6 +1017,12 @@
           </div>
         `;
         listaCadastrosEl.appendChild(div);
+      });
+
+      listaCadastrosEl.querySelectorAll("[data-enviar-whatsapp]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          enviarParaWhatsAppCadastro(btn.getAttribute("data-enviar-whatsapp"));
+        });
       });
 
       listaCadastrosEl.querySelectorAll("[data-toggle-envio]").forEach((btn) => {
