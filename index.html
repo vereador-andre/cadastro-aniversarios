@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Aniversários" />
   <title>Cadastro de Aniversariantes e Cartões</title>
 
-  <!-- Ícone personalizado para atalhos / tela inicial (SVG em Data URL) -->
+  <!-- Ícone personalizado para atalhos / tela inicial -->
   <link
     id="app-icon-svg"
     rel="icon"
@@ -64,6 +64,11 @@
       margin-bottom: 22px;
     }
 
+    .card-hoje {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 2px solid #10b981;
+    }
+
     h1 {
       font-size: 1.45rem;
       margin-bottom: 4px;
@@ -72,14 +77,14 @@
 
     h2 {
       font-size: 1.2rem;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       color: #111827;
     }
 
     p.subtitle {
       color: #4b5563;
       font-size: 0.92rem;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       line-height: 1.45;
     }
 
@@ -170,6 +175,16 @@
       background-color: #075e54;
     }
 
+    .btn-whatsapp-grande {
+      background-color: #128c7e;
+      font-size: 1.05rem;
+      padding: 14px 18px;
+      box-shadow: 0 4px 12px rgba(18, 140, 126, 0.28);
+    }
+    .btn-whatsapp-grande:hover {
+      background-color: #075e54;
+    }
+
     .btn-azul {
       background-color: #2563eb;
     }
@@ -236,6 +251,11 @@
       border: 1px solid #fcd34d;
     }
 
+    .badge-hoje {
+      background-color: #065f46;
+      color: #ffffff;
+    }
+
     .badge-ativo {
       background-color: #dbeafe;
       color: #1e40af;
@@ -253,6 +273,11 @@
     .lista-item.ativo-card {
       border: 2px solid #2563eb;
       background: #eff6ff;
+    }
+
+    .lista-item.hoje-item {
+      border: 1px solid #10b981;
+      background: #ffffff;
     }
 
     .item-header {
@@ -315,20 +340,53 @@
       font-weight: bold;
     }
 
-    .aviso-midia {
-      background: #fffbeb;
-      border: 1px solid #fcd34d;
-      color: #92400e;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      margin-bottom: 12px;
-      line-height: 1.4;
+    .painel-fila {
+      background: #ffffff;
+      border: 2px dashed #128c7e;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+      display: none;
     }
   </style>
 </head>
 <body>
   <div class="container">
+
+    <!-- PAINEL DE ANIVERSARIANTES DO DIA (ENVIO RÁPIDO) -->
+    <div class="card card-hoje">
+      <div class="item-header" style="margin-bottom: 8px;">
+        <div>
+          <h2 style="color: #065f46; margin-bottom: 4px;">🎂 Aniversariantes de Hoje (<span id="dataHojeLabel">--/--</span>)</h2>
+          <p class="subtitle" style="margin-bottom: 0; color: #065f46;">
+            Filtra automaticamente quem faz aniversário hoje. Clique no botão abaixo para disparar um por um pelo WhatsApp.
+          </p>
+        </div>
+        <span class="badge badge-hoje" id="badgeTotalHoje">0 hoje</span>
+      </div>
+
+      <div style="margin-top: 14px;">
+        <button type="button" id="btnEnviarTodosHoje" class="btn-full btn-whatsapp-grande" disabled>
+          Enviar todos do dia pelo WhatsApp
+        </button>
+      </div>
+
+      <!-- Painel da fila quando clicar em "Enviar todos do dia" -->
+      <div id="painelFilaHoje" class="painel-fila">
+        <div id="infoFilaAtual" style="font-weight: bold; color: #065f46; margin-bottom: 10px;"></div>
+        <div class="acoes-item" style="margin-top: 0;">
+          <button type="button" id="btnProximoFila" class="btn-whatsapp">
+            Enviar para o próximo ➔
+          </button>
+          <button type="button" id="btnCancelarFila" class="btn-cinza">
+            Encerrar fila
+          </button>
+        </div>
+      </div>
+
+      <div id="statusHoje" class="status"></div>
+      <div id="listaHoje" style="margin-top: 14px;">Carregando aniversariantes de hoje...</div>
+    </div>
 
     <!-- BLOCO 1: CADASTRO DE ANIVERSARIANTE -->
     <div class="card">
@@ -393,14 +451,10 @@
       </form>
     </div>
 
-    <!-- BLOCO 2: MODELOS DE CARTÃO (MÚLTIPLAS OPÇÕES + IMAGEM/VÍDEO DOS ARQUIVOS OU LINK) -->
+    <!-- BLOCO 2: MODELOS DE CARTÃO -->
     <div class="card">
       <h2>Modelos de Cartão de Aniversário</h2>
-      <p class="subtitle">Crie vários modelos com texto, imagem ou vídeo. Use <strong>{nome}</strong> para inserir o nome do aniversariante. Marque qual modelo ficará <strong>Ativo</strong>.</p>
-
-      <div class="aviso-midia">
-        <strong>Importante sobre imagem/vídeo no WhatsApp:</strong> Ao selecionar uma foto ou vídeo dos seus arquivos do celular/computador, o sistema envia para o Cloudinary e salva o arquivo. Para o WhatsApp exibir a <strong>mídia diretamente</strong> (e não apenas um link), o envio deve passar por uma API de mídia do WhatsApp (como a WhatsApp Cloud API / webhook configurado); no envio direto pelo navegador via <code>wa.me</code>, o WhatsApp abre o chat com a mensagem copiada e permite anexar o arquivo facilmente.
-      </div>
+      <p class="subtitle">Crie vários modelos com texto, imagem ou vídeo. Use <strong>{nome}</strong> para inserir automaticamente o nome do aniversariante. Marque qual modelo ficará <strong>Ativo</strong>.</p>
 
       <form id="modeloForm">
         <div class="grid-2">
@@ -442,7 +496,7 @@
         <div class="form-group">
           <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
             <input type="checkbox" id="definirComoAtivo" style="width: auto;" checked />
-            Definir este modelo como o cartão ativo para os próximos envios
+            Definir este modelo como o cartão ativo para os envios
           </label>
         </div>
 
@@ -456,9 +510,9 @@
       </div>
     </div>
 
-    <!-- BLOCO 3: CADASTROS SALVOS + BOTÃO ENVIAR PELO WHATSAPP + FILTROS + ALERTA -->
+    <!-- BLOCO 3: TODOS OS CADASTROS SALVOS + FILTROS -->
     <div class="card">
-      <h2>Cadastros Salvos</h2>
+      <h2>Todos os Cadastros Salvos</h2>
 
       <div class="resumo-contadores">
         <div class="resumo-box" id="contTotal">Total: 0</div>
@@ -473,9 +527,10 @@
         </div>
 
         <div>
-          <label for="filtroMes">Filtrar por mês</label>
+          <label for="filtroMes">Filtrar por período / mês</label>
           <select id="filtroMes">
             <option value="">Todos os meses</option>
+            <option value="HOJE">⭐ Somente hoje</option>
             <option value="01">Janeiro</option>
             <option value="02">Fevereiro</option>
             <option value="03">Março</option>
@@ -534,7 +589,7 @@
     const CLOUDINARY_CLOUD_NAME = "msmmf5hk";
     const CLOUDINARY_UPLOAD_PRESET = "zjocfioq";
 
-    // Registra manifest dinâmico com o ícone personalizado para instalação/atalho
+    // Registra manifest dinâmico com ícone personalizado para atalhos
     (function configurarManifestAtalho() {
       const iconSvgUrl = document.getElementById("app-icon-svg").href;
       const manifest = {
@@ -570,6 +625,23 @@
       "09": "Setembro", "10": "Outubro", "11": "Novembro", "12": "Dezembro"
     };
 
+    function obterHojeInfo() {
+      const agora = new Date();
+      const dia = String(agora.getDate()).padStart(2, "0");
+      const mes = String(agora.getMonth() + 1).padStart(2, "0");
+      const ano = String(agora.getFullYear());
+      return {
+        dia,
+        mes,
+        ano,
+        mesDia: `${mes}-${dia}`,
+        diaMesTexto: `${dia}/${mes}`
+      };
+    }
+
+    const hojeInfo = obterHojeInfo();
+    document.getElementById("dataHojeLabel").textContent = `${hojeInfo.diaMesTexto} (${nomesMeses[hojeInfo.mes]})`;
+
     function mostrarStatus(el, mensagem, tipo) {
       el.textContent = mensagem;
       el.className = `status ${tipo}`;
@@ -601,6 +673,7 @@
     const statusCadastro = document.getElementById("statusCadastro");
     const statusModelo = document.getElementById("statusModelo");
     const statusAcaoLista = document.getElementById("statusAcaoLista");
+    const statusHoje = document.getElementById("statusHoje");
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
@@ -662,7 +735,7 @@
     });
 
     // =========================================================================
-    // MODELOS DE CARTÃO (ARQUIVOS LOCAIS OU LINK + IMAGEM/VÍDEO)
+    // MODELOS DE CARTÃO
     // =========================================================================
     const tipoMidiaSelect = document.getElementById("tipoMidia");
     const grupoMidia = document.getElementById("grupoMidia");
@@ -854,18 +927,31 @@
     );
 
     // =========================================================================
-    // CADASTROS SALVOS + ENVIAR PELO WHATSAPP + FILTROS + ALERTA DE JÁ ENVIADO
+    // ENVIO PELO WHATSAPP (INDIVIDUAL + FILA DO DIA)
     // =========================================================================
     const listaCadastrosEl = document.getElementById("listaCadastros");
+    const listaHojeEl = document.getElementById("listaHoje");
+    const btnEnviarTodosHoje = document.getElementById("btnEnviarTodosHoje");
+    const painelFilaHoje = document.getElementById("painelFilaHoje");
+    const infoFilaAtual = document.getElementById("infoFilaAtual");
+    const btnProximoFila = document.getElementById("btnProximoFila");
+    const btnCancelarFila = document.getElementById("btnCancelarFila");
+
     const filtroBusca = document.getElementById("filtroBusca");
     const filtroMes = document.getElementById("filtroMes");
     const filtroStatus = document.getElementById("filtroStatus");
 
-    const anoAtual = String(new Date().getFullYear());
+    const anoAtual = hojeInfo.ano;
     let todosCadastros = [];
+    let filaHoje = [];
+    let indiceFila = 0;
 
     function jaFoiEnviadoEsteAno(item) {
       return String(item.ultimoEnvioAno || "") === anoAtual;
+    }
+
+    function ehAniversarianteHoje(item) {
+      return item.dia === hojeInfo.dia && item.mes === hojeInfo.mes;
     }
 
     function formatarDataHoraBR(iso) {
@@ -892,12 +978,18 @@
         .replace(/\{endereco\}/gi, pessoa.endereco || "");
     }
 
-    async function enviarPeloWhatsApp(pessoa) {
+    async function marcarComoEnviado(id) {
+      await updateDoc(doc(db, "aniversariantes", id), {
+        ultimoEnvioAno: anoAtual,
+        ultimoEnvioEm: new Date().toISOString()
+      });
+    }
+
+    async function enviarPeloWhatsApp(pessoa, marcarEnviadoAutomatico = true) {
       const modelo = obterModeloAtivo();
       const mensagem = montarTextoPersonalizado(modelo, pessoa);
       const telefoneLimpo = normalizarTelefoneBR(pessoa.telefone);
 
-      // Se houver mídia no modelo ativo, abre a mídia em nova aba para facilitar anexar no WhatsApp
       if (modelo.tipoMidia !== "nenhuma" && modelo.midiaUrl) {
         window.open(modelo.midiaUrl, "_blank", "noopener,noreferrer");
       }
@@ -911,16 +1003,122 @@
       const urlWhatsApp = `https://wa.me/${telefoneLimpo}?text=${encodeURIComponent(mensagem)}`;
       window.open(urlWhatsApp, "_blank", "noopener,noreferrer");
 
+      if (marcarEnviadoAutomatico && !jaFoiEnviadoEsteAno(pessoa)) {
+        await marcarComoEnviado(pessoa.id);
+      }
+
       const avisoMidiaTexto =
         modelo.tipoMidia !== "nenhuma" && modelo.midiaUrl
-          ? " A mídia do modelo também foi aberta para você anexar no chat (para envio 100% automático de mídia sem anexar manualmente, use a API/webhook do WhatsApp)."
+          ? " A mídia do modelo também foi aberta para você anexar no chat."
           : "";
 
       mostrarStatus(
-        statusAcaoLista,
-        `WhatsApp aberto para ${pessoa.nome} (+${telefoneLimpo}) com a mensagem copiada.${avisoMidiaTexto}`,
+        statusHoje,
+        `WhatsApp aberto para ${pessoa.nome} (+${telefoneLimpo}).${avisoMidiaTexto}`,
         "ok"
       );
+    }
+
+    function atualizarPainelFila() {
+      if (filaHoje.length === 0 || indiceFila >= filaHoje.length) {
+        painelFilaHoje.style.display = "none";
+        if (filaHoje.length > 0) {
+          mostrarStatus(statusHoje, "Todos os aniversariantes pendentes de hoje já foram abertos no WhatsApp!", "ok");
+        }
+        filaHoje = [];
+        indiceFila = 0;
+        return;
+      }
+
+      const proximo = filaHoje[indiceFila];
+      painelFilaHoje.style.display = "block";
+      infoFilaAtual.textContent = `Fila de envio (${indiceFila + 1} de ${filaHoje.length}): Próximo é ${proximo.nome} (+${proximo.telefone})`;
+      btnProximoFila.textContent = `Enviar para ${proximo.nome} (${indiceFila + 1}/${filaHoje.length}) ➔`;
+    }
+
+    btnEnviarTodosHoje.addEventListener("click", async () => {
+      const pendentesHoje = todosCadastros.filter((c) => ehAniversarianteHoje(c) && !jaFoiEnviadoEsteAno(c));
+      if (pendentesHoje.length === 0) {
+        mostrarStatus(statusHoje, "Não há aniversariantes pendentes para hoje.", "erro");
+        return;
+      }
+
+      filaHoje = pendentesHoje;
+      indiceFila = 0;
+
+      const primeiro = filaHoje[0];
+      await enviarPeloWhatsApp(primeiro, true);
+      indiceFila = 1;
+      atualizarPainelFila();
+    });
+
+    btnProximoFila.addEventListener("click", async () => {
+      if (indiceFila >= filaHoje.length) {
+        atualizarPainelFila();
+        return;
+      }
+      const atual = filaHoje[indiceFila];
+      await enviarPeloWhatsApp(atual, true);
+      indiceFila += 1;
+      atualizarPainelFila();
+    });
+
+    btnCancelarFila.addEventListener("click", () => {
+      filaHoje = [];
+      indiceFila = 0;
+      painelFilaHoje.style.display = "none";
+    });
+
+    function renderizarPainelHoje() {
+      const doDia = todosCadastros.filter(ehAniversarianteHoje);
+      const pendentesHoje = doDia.filter((c) => !jaFoiEnviadoEsteAno(c));
+
+      document.getElementById("badgeTotalHoje").textContent = `${doDia.length} hoje (${pendentesHoje.length} pendente${pendentesHoje.length === 1 ? "" : "s"})`;
+
+      if (pendentesHoje.length > 0) {
+        btnEnviarTodosHoje.disabled = false;
+        btnEnviarTodosHoje.textContent = `Enviar todos do dia pelo WhatsApp (${pendentesHoje.length} pendente${pendentesHoje.length === 1 ? "" : "s"})`;
+      } else {
+        btnEnviarTodosHoje.disabled = true;
+        btnEnviarTodosHoje.textContent = doDia.length > 0
+          ? "Todos os aniversariantes de hoje já foram enviados ✓"
+          : "Nenhum aniversariante hoje";
+      }
+
+      if (doDia.length === 0) {
+        listaHojeEl.innerHTML = `<p style="color:#065f46; font-size:0.92rem;">Ninguém cadastrado faz aniversário hoje (${hojeInfo.diaMesTexto}).</p>`;
+        return;
+      }
+
+      listaHojeEl.innerHTML = "";
+      doDia.forEach((c) => {
+        const enviado = jaFoiEnviadoEsteAno(c);
+        const div = document.createElement("div");
+        div.className = "lista-item hoje-item";
+        div.innerHTML = `
+          <div class="item-header">
+            <strong>${escapeHTML(c.nome)}</strong>
+            ${enviado
+              ? `<span class="badge badge-enviado">✓ Enviado hoje</span>`
+              : `<span class="badge badge-pendente">🎂 Faz aniversário hoje!</span>`
+            }
+          </div>
+          <p><strong>WhatsApp:</strong> +${escapeHTML(c.telefone)} | <strong>Endereço:</strong> ${escapeHTML(c.endereco)}</p>
+          <div class="acoes-item">
+            <button type="button" class="btn-sm btn-whatsapp" data-hoje-enviar="${c.id}">
+              ${enviado ? "Enviar novamente pelo WhatsApp" : "Enviar pelo WhatsApp"}
+            </button>
+          </div>
+        `;
+        listaHojeEl.appendChild(div);
+      });
+
+      listaHojeEl.querySelectorAll("[data-hoje-enviar]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const pessoa = todosCadastros.find((p) => p.id === btn.getAttribute("data-hoje-enviar"));
+          if (pessoa) await enviarPeloWhatsApp(pessoa, true);
+        });
+      });
     }
 
     function renderizarCadastros() {
@@ -940,7 +1138,8 @@
         const enviado = jaFoiEnviadoEsteAno(c);
         if (statusSel === "enviado" && !enviado) return false;
         if (statusSel === "pendente" && enviado) return false;
-        if (mesSel && c.mes !== mesSel) return false;
+        if (mesSel === "HOJE" && !ehAniversarianteHoje(c)) return false;
+        if (mesSel && mesSel !== "HOJE" && c.mes !== mesSel) return false;
 
         if (termo) {
           const textoBusca = `${c.nome} ${c.telefone} ${c.endereco}`.toLowerCase();
@@ -957,16 +1156,17 @@
       listaCadastrosEl.innerHTML = "";
       filtrados.forEach((c) => {
         const enviado = jaFoiEnviadoEsteAno(c);
+        const ehHoje = ehAniversarianteHoje(c);
         const div = document.createElement("div");
         div.className = "lista-item";
 
         const badgeEnvio = enviado
           ? `<span class="badge badge-enviado">✓ Cartão já enviado em ${anoAtual}${c.ultimoEnvioEm ? " (" + escapeHTML(formatarDataHoraBR(c.ultimoEnvioEm)) + ")" : ""}</span>`
-          : `<span class="badge badge-pendente">⏳ Aguardando aniversário (${escapeHTML(c.dia)}/${escapeHTML(c.mes)})</span>`;
+          : `<span class="badge badge-pendente">⏳ Aguardando (${escapeHTML(c.dia)}/${escapeHTML(c.mes)})</span>`;
 
         div.innerHTML = `
           <div class="item-header">
-            <strong>${escapeHTML(c.nome)}</strong>
+            <strong>${escapeHTML(c.nome)} ${ehHoje ? '<span class="badge badge-hoje">HOJE</span>' : ''}</strong>
             ${badgeEnvio}
           </div>
           <p><strong>Aniversário:</strong> ${escapeHTML(c.dia)} de ${escapeHTML(nomesMeses[c.mes] || c.mes)} (${escapeHTML(c.dia)}/${escapeHTML(c.mes)})</p>
@@ -990,7 +1190,7 @@
           const id = btn.getAttribute("data-enviar-whatsapp");
           const pessoa = todosCadastros.find((p) => p.id === id);
           if (!pessoa) return;
-          await enviarPeloWhatsApp(pessoa);
+          await enviarPeloWhatsApp(pessoa, true);
         });
       });
 
@@ -1021,6 +1221,7 @@
       query(colAniversariantes, orderBy("criadoEm", "desc")),
       (snapshot) => {
         todosCadastros = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderizarPainelHoje();
         renderizarCadastros();
       },
       (err) => {
