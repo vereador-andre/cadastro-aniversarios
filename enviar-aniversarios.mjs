@@ -47,7 +47,6 @@ async function obterModeloCartaoAtivo(db) {
     return snap.docs[0].data();
   }
 
-  // Fallback caso nenhum modelo esteja marcado como ativo
   return {
     titulo: "Padrão",
     tipoMidia: "nenhuma",
@@ -102,7 +101,7 @@ async function executar() {
   console.log(`Verificando aniversariantes para MM-DD = ${mesDia} (Ano: ${anoAtual})`);
 
   const modeloAtivo = await obterModeloCartaoAtivo(db);
-  console.log(`Modelo de cartão selecionado: ${modeloAtivo.titulo} (Mídia: ${modeloAtivo.tipoMidia})`);
+  console.log(`Modelo selecionado: ${modeloAtivo.titulo} | Mídia: ${modeloAtivo.tipoMidia}`);
 
   const q = query(collection(db, "aniversariantes"), where("mesDia", "==", mesDia));
   const snapshot = await getDocs(q);
@@ -130,7 +129,7 @@ async function executar() {
       ultimoEnvioEm: new Date().toISOString()
     });
 
-    console.log(`Enviado com sucesso para ${pessoa.nome}!`);
+    console.log(`Enviado e marcado como enviado no Firestore: ${pessoa.nome}`);
   }
 }
 
