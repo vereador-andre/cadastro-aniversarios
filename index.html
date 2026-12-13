@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#16a34a" />
+  <meta name="theme-color" content="#065f46" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Aniversários" />
   <title>Cadastro de Aniversariantes e Cartões</title>
 
-  <!-- Ícone SVG temático de aniversário para navegador e tela inicial -->
+  <!-- Ícone personalizado para atalhos / tela inicial (SVG em Data URL) -->
   <link
-    id="favicon-svg"
+    id="app-icon-svg"
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2316a34a'/%3E%3Cstop offset='100%25' stop-color='%23047857'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='30' cy='28' r='5' fill='%23fde047'/%3E%3Ccircle cx='98' cy='26' r='6' fill='%23fda4af'/%3E%3Ccircle cx='102' cy='98' r='4' fill='%23fde047'/%3E%3Crect x='26' y='58' width='76' height='44' rx='8' fill='%23ffffff'/%3E%3Crect x='22' y='46' width='84' height='16' rx='6' fill='%23fef08a'/%3E%3Crect x='58' y='46' width='12' height='56' fill='%23ef4444'/%3E%3Cpath d='M64 46 C50 28, 34 32, 42 46 Z' fill='%23f87171'/%3E%3Cpath d='M64 46 C78 28, 94 32, 86 46 Z' fill='%23f87171'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23065f46'/%3E%3Cstop offset='100%25' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Ccircle cx='120' cy='115' r='14' fill='%23fde047'/%3E%3Ccircle cx='405' cy='125' r='12' fill='%23f9a8d4'/%3E%3Ccircle cx='95' cy='395' r='11' fill='%2393c5fd'/%3E%3Ccircle cx='418' cy='385' r='14' fill='%23fde047'/%3E%3Crect x='246' y='118' width='20' height='68' rx='8' fill='%23fef08a'/%3E%3Cpath d='M256 76 C274 102 274 120 256 128 C238 120 238 102 256 76 Z' fill='%23fb923c'/%3E%3Crect x='116' y='262' width='280' height='136' rx='24' fill='%23ffffff'/%3E%3Crect x='136' y='186' width='240' height='92' rx='22' fill='%23fef3c7'/%3E%3Cpath d='M136 254 Q176 286 216 254 T296 254 T376 254 L376 278 L136 278 Z' fill='%23f472b6'/%3E%3Crect x='116' y='324' width='280' height='18' fill='%2322c55e'/%3E%3C/svg%3E"
   />
   <link
-    id="apple-icon"
+    id="apple-touch-icon-link"
     rel="apple-touch-icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2316a34a'/%3E%3Cstop offset='100%25' stop-color='%23047857'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='30' cy='28' r='5' fill='%23fde047'/%3E%3Ccircle cx='98' cy='26' r='6' fill='%23fda4af'/%3E%3Ccircle cx='102' cy='98' r='4' fill='%23fde047'/%3E%3Crect x='26' y='58' width='76' height='44' rx='8' fill='%23ffffff'/%3E%3Crect x='22' y='46' width='84' height='16' rx='6' fill='%23fef08a'/%3E%3Crect x='58' y='46' width='12' height='56' fill='%23ef4444'/%3E%3Cpath d='M64 46 C50 28, 34 32, 42 46 Z' fill='%23f87171'/%3E%3Cpath d='M64 46 C78 28, 94 32, 86 46 Z' fill='%23f87171'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23065f46'/%3E%3Cstop offset='100%25' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Ccircle cx='120' cy='115' r='14' fill='%23fde047'/%3E%3Ccircle cx='405' cy='125' r='12' fill='%23f9a8d4'/%3E%3Ccircle cx='95' cy='395' r='11' fill='%2393c5fd'/%3E%3Ccircle cx='418' cy='385' r='14' fill='%23fde047'/%3E%3Crect x='246' y='118' width='20' height='68' rx='8' fill='%23fef08a'/%3E%3Cpath d='M256 76 C274 102 274 120 256 128 C238 120 238 102 256 76 Z' fill='%23fb923c'/%3E%3Crect x='116' y='262' width='280' height='136' rx='24' fill='%23ffffff'/%3E%3Crect x='136' y='186' width='240' height='92' rx='22' fill='%23fef3c7'/%3E%3Cpath d='M136 254 Q176 286 216 254 T296 254 T376 254 L376 278 L136 278 Z' fill='%23f472b6'/%3E%3Crect x='116' y='324' width='280' height='18' fill='%2322c55e'/%3E%3C/svg%3E"
   />
 
   <style>
@@ -37,45 +37,23 @@
     }
 
     .container {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
     }
 
-    .topo-app {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 14px 18px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-      margin-bottom: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .topo-marca {
+    .top-bar {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
+      margin-bottom: 14px;
     }
 
-    .topo-marca svg {
-      width: 44px;
-      height: 44px;
+    .app-logo-preview {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
       flex-shrink: 0;
-      border-radius: 10px;
-    }
-
-    .topo-marca strong {
-      display: block;
-      font-size: 1.05rem;
-      color: #065f46;
-    }
-
-    .topo-marca span {
-      font-size: 0.84rem;
-      color: #4b5563;
+      box-shadow: 0 4px 12px rgba(6, 95, 70, 0.25);
     }
 
     .card {
@@ -88,7 +66,7 @@
 
     h1 {
       font-size: 1.45rem;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       color: #065f46;
     }
 
@@ -102,6 +80,7 @@
       color: #4b5563;
       font-size: 0.92rem;
       margin-bottom: 18px;
+      line-height: 1.45;
     }
 
     .grid-2 {
@@ -153,20 +132,6 @@
       border-color: #16a34a;
     }
 
-    .caixa-arquivo {
-      background: #f0fdf4;
-      border: 1.5px dashed #16a34a;
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    .caixa-arquivo p {
-      font-size: 0.84rem;
-      color: #166534;
-      margin-top: 6px;
-    }
-
     button {
       padding: 11px 16px;
       background-color: #16a34a;
@@ -195,7 +160,7 @@
     .btn-sm {
       padding: 7px 11px;
       font-size: 0.84rem;
-      border-radius: 6px;
+      border-radius: 7px;
     }
 
     .btn-whatsapp {
@@ -230,9 +195,10 @@
       margin-top: 12px;
       font-size: 0.9rem;
       font-weight: bold;
-      padding: 10px;
+      padding: 10px 12px;
       border-radius: 8px;
       display: none;
+      line-height: 1.4;
     }
 
     .status.ok {
@@ -348,47 +314,37 @@
       border-radius: 8px;
       font-weight: bold;
     }
+
+    .aviso-midia {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
   </style>
 </head>
 <body>
   <div class="container">
 
-    <!-- CABEÇALHO COM ÍCONE E ATALHO -->
-    <div class="topo-app">
-      <div class="topo-marca">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-hidden="true">
-          <defs>
-            <linearGradient id="gTopo" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#16a34a" />
-              <stop offset="100%" stop-color="#047857" />
-            </linearGradient>
-          </defs>
-          <rect width="128" height="128" rx="28" fill="url(#gTopo)" />
-          <circle cx="30" cy="28" r="5" fill="#fde047" />
-          <circle cx="98" cy="26" r="6" fill="#fda4af" />
-          <circle cx="102" cy="98" r="4" fill="#fde047" />
-          <rect x="26" y="58" width="76" height="44" rx="8" fill="#ffffff" />
-          <rect x="22" y="46" width="84" height="16" rx="6" fill="#fef08a" />
-          <rect x="58" y="46" width="12" height="56" fill="#ef4444" />
-          <path d="M64 46 C50 28, 34 32, 42 46 Z" fill="#f87171" />
-          <path d="M64 46 C78 28, 94 32, 86 46 Z" fill="#f87171" />
-        </svg>
-        <div>
-          <strong>Cartões de Aniversário</strong>
-          <span>Atalho pronto para tela inicial do celular ou computador</span>
-        </div>
-      </div>
-      <button type="button" id="btnInstalarAtalho" class="btn-sm btn-azul" style="display: none;">
-        + Criar atalho na tela
-      </button>
-    </div>
-
     <!-- BLOCO 1: CADASTRO DE ANIVERSARIANTE -->
     <div class="card">
-      <h1>Cadastro de Aniversariante</h1>
-      <p class="subtitle">Cadastre os dados do contato. A data precisa apenas do dia e do mês.</p>
+      <div class="top-bar">
+        <img
+          class="app-logo-preview"
+          alt="Ícone do App de Aniversários"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23065f46'/%3E%3Cstop offset='100%25' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Ccircle cx='120' cy='115' r='14' fill='%23fde047'/%3E%3Ccircle cx='405' cy='125' r='12' fill='%23f9a8d4'/%3E%3Ccircle cx='95' cy='395' r='11' fill='%2393c5fd'/%3E%3Ccircle cx='418' cy='385' r='14' fill='%23fde047'/%3E%3Crect x='246' y='118' width='20' height='68' rx='8' fill='%23fef08a'/%3E%3Cpath d='M256 76 C274 102 274 120 256 128 C238 120 238 102 256 76 Z' fill='%23fb923c'/%3E%3Crect x='116' y='262' width='280' height='136' rx='24' fill='%23ffffff'/%3E%3Crect x='136' y='186' width='240' height='92' rx='22' fill='%23fef3c7'/%3E%3Cpath d='M136 254 Q176 286 216 254 T296 254 T376 254 L376 278 L136 278 Z' fill='%23f472b6'/%3E%3Crect x='116' y='324' width='280' height='18' fill='%2322c55e'/%3E%3C/svg%3E"
+        />
+        <div>
+          <h1>Cadastro de Aniversariante</h1>
+          <p class="subtitle" style="margin-bottom: 0;">Cadastre os dados do contato. A data precisa apenas do dia e do mês.</p>
+        </div>
+      </div>
 
-      <form id="cadastroForm">
+      <form id="cadastroForm" style="margin-top: 16px;">
         <div class="grid-2">
           <div class="form-group">
             <label for="nome">Nome completo *</label>
@@ -437,10 +393,14 @@
       </form>
     </div>
 
-    <!-- BLOCO 2: MODELOS DE CARTÃO (MÚLTIPLAS OPÇÕES + IMAGEM/VÍDEO) -->
+    <!-- BLOCO 2: MODELOS DE CARTÃO (MÚLTIPLAS OPÇÕES + IMAGEM/VÍDEO DOS ARQUIVOS OU LINK) -->
     <div class="card">
       <h2>Modelos de Cartão de Aniversário</h2>
-      <p class="subtitle">Crie vários modelos com texto, foto ou vídeo. Use <strong>{nome}</strong> para inserir automaticamente o nome da pessoa.</p>
+      <p class="subtitle">Crie vários modelos com texto, imagem ou vídeo. Use <strong>{nome}</strong> para inserir o nome do aniversariante. Marque qual modelo ficará <strong>Ativo</strong>.</p>
+
+      <div class="aviso-midia">
+        <strong>Importante sobre imagem/vídeo no WhatsApp:</strong> Ao selecionar uma foto ou vídeo dos seus arquivos do celular/computador, o sistema envia para o Cloudinary e salva o arquivo. Para o WhatsApp exibir a <strong>mídia diretamente</strong> (e não apenas um link), o envio deve passar por uma API de mídia do WhatsApp (como a WhatsApp Cloud API / webhook configurado); no envio direto pelo navegador via <code>wa.me</code>, o WhatsApp abre o chat com a mensagem copiada e permite anexar o arquivo facilmente.
+      </div>
 
       <form id="modeloForm">
         <div class="grid-2">
@@ -450,28 +410,28 @@
           </div>
 
           <div class="form-group">
-            <label for="tipoMidia">Tipo de mídia do cartão</label>
+            <label for="tipoMidia">Mídia do cartão</label>
             <select id="tipoMidia">
-              <option value="nenhuma">Apenas texto (sem foto/vídeo)</option>
-              <option value="imagem">Foto / Imagem</option>
+              <option value="nenhuma">Apenas texto (sem imagem/vídeo)</option>
+              <option value="imagem">Imagem (Foto / Arte)</option>
               <option value="video">Vídeo</option>
             </select>
           </div>
         </div>
 
         <div id="grupoMidia" style="display: none;">
-          <div class="caixa-arquivo">
-            <label for="arquivoMidia" id="labelArquivoMidia">Pegar foto ou vídeo do celular / computador</label>
-            <input type="file" id="arquivoMidia" accept="image/*,video/*" />
-            <p id="nomeArquivoSelecionado">Nenhum arquivo selecionado do aparelho.</p>
-          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="arquivoMidia">Pegar dos arquivos do celular ou computador</label>
+              <input type="file" id="arquivoMidia" accept="image/*,video/*" />
+            </div>
 
-          <div class="form-group">
-            <label for="urlMidia">Ou cole um link direto da foto ou vídeo (opcional)</label>
-            <input type="url" id="urlMidia" placeholder="https://exemplo.com/cartao.jpg ou .mp4" />
+            <div class="form-group">
+              <label for="urlMidia">Ou colar link direto da imagem/vídeo (URL)</label>
+              <input type="url" id="urlMidia" placeholder="https://exemplo.com/cartao.jpg ou .mp4" />
+            </div>
           </div>
-
-          <div id="previaNovaMidia" class="midia-preview" style="display: none;"></div>
+          <div id="previewLocalMidia"></div>
         </div>
 
         <div class="form-group">
@@ -482,7 +442,7 @@
         <div class="form-group">
           <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
             <input type="checkbox" id="definirComoAtivo" style="width: auto;" checked />
-            Definir este modelo como o cartão ativo para envios
+            Definir este modelo como o cartão ativo para os próximos envios
           </label>
         </div>
 
@@ -496,7 +456,7 @@
       </div>
     </div>
 
-    <!-- BLOCO 3: CADASTROS SALVOS COM FILTROS, ALERTA DE ENVIO E BOTÃO WHATSAPP -->
+    <!-- BLOCO 3: CADASTROS SALVOS + BOTÃO ENVIAR PELO WHATSAPP + FILTROS + ALERTA -->
     <div class="card">
       <h2>Cadastros Salvos</h2>
 
@@ -541,6 +501,7 @@
         </div>
       </div>
 
+      <div id="statusAcaoLista" class="status"></div>
       <div id="listaCadastros">Carregando cadastros...</div>
     </div>
 
@@ -573,57 +534,27 @@
     const CLOUDINARY_CLOUD_NAME = "msmmf5hk";
     const CLOUDINARY_UPLOAD_PRESET = "zjocfioq";
 
-    // =========================================================================
-    // MANIFEST DINÂMICO COM ÍCONE PARA ÁREA DE ATALHOS / TELA INICIAL
-    // =========================================================================
-    const iconeDataUrl =
-      "data:image/svg+xml," +
-      encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#16a34a"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs><rect width="128" height="128" rx="28" fill="url(#g)"/><circle cx="30" cy="28" r="5" fill="#fde047"/><circle cx="98" cy="26" r="6" fill="#fda4af"/><circle cx="102" cy="98" r="4" fill="#fde047"/><rect x="26" y="58" width="76" height="44" rx="8" fill="#ffffff"/><rect x="22" y="46" width="84" height="16" rx="6" fill="#fef08a"/><rect x="58" y="46" width="12" height="56" fill="#ef4444"/><path d="M64 46 C50 28, 34 32, 42 46 Z" fill="#f87171"/><path d="M64 46 C78 28, 94 32, 86 46 Z" fill="#f87171"/></svg>`
-      );
+    // Registra manifest dinâmico com o ícone personalizado para instalação/atalho
+    (function configurarManifestAtalho() {
+      const iconSvgUrl = document.getElementById("app-icon-svg").href;
+      const manifest = {
+        name: "Cadastro de Aniversariantes",
+        short_name: "Aniversários",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#f3f4f6",
+        theme_color: "#065f46",
+        icons: [
+          { src: iconSvgUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const manifestLink = document.createElement("link");
+      manifestLink.rel = "manifest";
+      manifestLink.href = URL.createObjectURL(blob);
+      document.head.appendChild(manifestLink);
+    })();
 
-    const manifestObj = {
-      name: "Cartões de Aniversário",
-      short_name: "Aniversários",
-      start_url: "./",
-      display: "standalone",
-      background_color: "#f3f4f6",
-      theme_color: "#16a34a",
-      icons: [
-        {
-          src: iconeDataUrl,
-          sizes: "128x128 192x192 512x512",
-          type: "image/svg+xml",
-          purpose: "any"
-        }
-      ]
-    };
-
-    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-    const manifestLink = document.createElement("link");
-    manifestLink.rel = "manifest";
-    manifestLink.href = URL.createObjectURL(manifestBlob);
-    document.head.appendChild(manifestLink);
-
-    let deferredPrompt = null;
-    const btnInstalarAtalho = document.getElementById("btnInstalarAtalho");
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      btnInstalarAtalho.style.display = "inline-block";
-    });
-
-    btnInstalarAtalho.addEventListener("click", async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      btnInstalarAtalho.style.display = "none";
-    });
-
-    // =========================================================================
-    // SELETORES E UTILITÁRIOS
-    // =========================================================================
     const selectDia = document.getElementById("diaAniversario");
     for (let d = 1; d <= 31; d++) {
       const diaFormatado = String(d).padStart(2, "0");
@@ -669,6 +600,7 @@
 
     const statusCadastro = document.getElementById("statusCadastro");
     const statusModelo = document.getElementById("statusModelo");
+    const statusAcaoLista = document.getElementById("statusAcaoLista");
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
@@ -730,77 +662,46 @@
     });
 
     // =========================================================================
-    // MODELOS DE CARTÃO (ARQUIVO DO APARELHO OU LINK + IMAGEM/VÍDEO)
+    // MODELOS DE CARTÃO (ARQUIVOS LOCAIS OU LINK + IMAGEM/VÍDEO)
     // =========================================================================
     const tipoMidiaSelect = document.getElementById("tipoMidia");
     const grupoMidia = document.getElementById("grupoMidia");
     const arquivoMidiaInput = document.getElementById("arquivoMidia");
-    const labelArquivoMidia = document.getElementById("labelArquivoMidia");
-    const nomeArquivoSelecionado = document.getElementById("nomeArquivoSelecionado");
-    const urlMidiaInput = document.getElementById("urlMidia");
-    const previaNovaMidia = document.getElementById("previaNovaMidia");
+    const previewLocalMidia = document.getElementById("previewLocalMidia");
 
-    function atualizarTipoArquivo() {
-      const tipo = tipoMidiaSelect.value;
-      if (tipo === "nenhuma") {
-        grupoMidia.style.display = "none";
-        previaNovaMidia.style.display = "none";
-        previaNovaMidia.innerHTML = "";
-        return;
-      }
-
-      grupoMidia.style.display = "block";
-      if (tipo === "video") {
-        arquivoMidiaInput.accept = "video/*";
-        labelArquivoMidia.textContent = "Pegar vídeo dos arquivos do celular / computador";
-      } else {
+    tipoMidiaSelect.addEventListener("change", () => {
+      const val = tipoMidiaSelect.value;
+      grupoMidia.style.display = val === "nenhuma" ? "none" : "block";
+      if (val === "imagem") {
         arquivoMidiaInput.accept = "image/*";
-        labelArquivoMidia.textContent = "Pegar foto / imagem dos arquivos do celular / computador";
-      }
-      atualizarPreviaNovaMidia();
-    }
-
-    function atualizarPreviaNovaMidia() {
-      const tipo = tipoMidiaSelect.value;
-      const file = arquivoMidiaInput.files[0];
-      const url = urlMidiaInput.value.trim();
-
-      if (tipo === "nenhuma") {
-        previaNovaMidia.style.display = "none";
-        previaNovaMidia.innerHTML = "";
-        return;
-      }
-
-      if (file) {
-        const blobUrl = URL.createObjectURL(file);
-        nomeArquivoSelecionado.textContent = `Arquivo escolhido: ${file.name}`;
-        previaNovaMidia.style.display = "block";
-        previaNovaMidia.innerHTML =
-          tipo === "video"
-            ? `<video src="${blobUrl}" controls></video>`
-            : `<img src="${blobUrl}" alt="Prévia do arquivo escolhido" />`;
-        return;
-      }
-
-      nomeArquivoSelecionado.textContent = "Nenhum arquivo selecionado do aparelho.";
-      if (url) {
-        previaNovaMidia.style.display = "block";
-        previaNovaMidia.innerHTML =
-          tipo === "video"
-            ? `<video src="${escapeHTML(url)}" controls></video>`
-            : `<img src="${escapeHTML(url)}" alt="Prévia do link" />`;
+      } else if (val === "video") {
+        arquivoMidiaInput.accept = "video/*";
       } else {
-        previaNovaMidia.style.display = "none";
-        previaNovaMidia.innerHTML = "";
+        arquivoMidiaInput.accept = "image/*,video/*";
       }
-    }
+      previewLocalMidia.innerHTML = "";
+    });
 
-    tipoMidiaSelect.addEventListener("change", atualizarTipoArquivo);
-    arquivoMidiaInput.addEventListener("change", atualizarPreviaNovaMidia);
-    urlMidiaInput.addEventListener("input", atualizarPreviaNovaMidia);
+    arquivoMidiaInput.addEventListener("change", () => {
+      const file = arquivoMidiaInput.files[0];
+      previewLocalMidia.innerHTML = "";
+      if (!file) return;
+
+      const blobUrl = URL.createObjectURL(file);
+      if (file.type.startsWith("video/")) {
+        previewLocalMidia.innerHTML = `<div class="midia-preview"><video src="${blobUrl}" controls></video></div>`;
+      } else {
+        previewLocalMidia.innerHTML = `<div class="midia-preview"><img src="${blobUrl}" alt="Prévia do arquivo" /></div>`;
+      }
+    });
 
     async function uploadArquivoCloudinary(file, tipo) {
-      const resourceType = tipo === "video" ? "video" : "image";
+      if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_UPLOAD_PRESET) {
+        throw new Error("Configure o Cloudinary ou cole o link direto da imagem/vídeo.");
+      }
+
+      const isVideo = file.type.startsWith("video/") || tipo === "video";
+      const resourceType = isVideo ? "video" : "image";
       const formData = new FormData();
       formData.append("file", file);
       formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
@@ -811,7 +712,7 @@
       });
 
       if (!res.ok) {
-        throw new Error("Falha ao enviar o arquivo de foto/vídeo para o Cloudinary.");
+        throw new Error("Falha ao enviar arquivo de imagem/vídeo para o Cloudinary.");
       }
 
       const data = await res.json();
@@ -826,8 +727,8 @@
       statusModelo.className = "status";
 
       const titulo = document.getElementById("tituloModelo").value.trim();
-      const tipoMidia = tipoMidiaSelect.value;
-      const urlMidiaDigitada = urlMidiaInput.value.trim();
+      const tipoMidia = document.getElementById("tipoMidia").value;
+      const urlMidiaDigitada = document.getElementById("urlMidia").value.trim();
       const arquivoMidia = arquivoMidiaInput.files[0];
       const texto = document.getElementById("textoModelo").value.trim();
       const ativo = document.getElementById("definirComoAtivo").checked;
@@ -838,7 +739,7 @@
       }
 
       btnSalvarModelo.disabled = true;
-      btnSalvarModelo.textContent = arquivoMidia ? "Enviando foto/vídeo..." : "Salvando modelo...";
+      btnSalvarModelo.textContent = arquivoMidia ? "Enviando arquivo..." : "Salvando modelo...";
 
       try {
         let midiaUrl = "";
@@ -849,7 +750,7 @@
           } else if (urlMidiaDigitada) {
             midiaUrl = urlMidiaDigitada;
           } else {
-            throw new Error("Escolha uma foto/vídeo do aparelho ou informe o link direto.");
+            throw new Error("Selecione um arquivo do celular/computador ou informe o link da imagem/vídeo.");
           }
         }
 
@@ -875,7 +776,8 @@
 
         mostrarStatus(statusModelo, "Modelo de cartão salvo com sucesso!", "ok");
         modeloForm.reset();
-        atualizarTipoArquivo();
+        grupoMidia.style.display = "none";
+        previewLocalMidia.innerHTML = "";
       } catch (err) {
         console.error("Erro ao salvar modelo:", err);
         mostrarStatus(statusModelo, `Erro ao salvar modelo: ${err.message}`, "erro");
@@ -885,21 +787,22 @@
       }
     });
 
-    let modelosSalvos = [];
     const listaModelosEl = document.getElementById("listaModelos");
+    let todosModelos = [];
 
     onSnapshot(
       query(colModelos, orderBy("criadoEm", "desc")),
       (snapshot) => {
-        modelosSalvos = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+        todosModelos = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
 
-        if (modelosSalvos.length === 0) {
+        if (snapshot.empty) {
           listaModelosEl.innerHTML = "<p>Nenhum modelo de cartão salvo ainda.</p>";
           return;
         }
 
         listaModelosEl.innerHTML = "";
-        modelosSalvos.forEach((m) => {
+        snapshot.forEach((docSnap) => {
+          const m = docSnap.data();
           const div = document.createElement("div");
           div.className = `lista-item ${m.ativo ? "ativo-card" : ""}`;
 
@@ -914,15 +817,15 @@
             <div class="item-header">
               <strong>${escapeHTML(m.titulo)}</strong>
               <div>
-                ${m.ativo ? '<span class="badge badge-ativo">ATIVO</span>' : ""}
-                <span class="badge" style="background:#e5e7eb;">${escapeHTML(m.tipoMidia || "nenhuma")}</span>
+                ${m.ativo ? '<span class="badge badge-ativo">ATIVO PARA ENVIO</span>' : ""}
+                <span class="badge" style="background:#e5e7eb;">Mídia: ${escapeHTML(m.tipoMidia || "nenhuma")}</span>
               </div>
             </div>
             <p style="white-space: pre-line;">${escapeHTML(m.texto)}</p>
             ${midiaHTML}
             <div class="acoes-item">
-              ${!m.ativo ? `<button type="button" class="btn-sm btn-azul" data-ativar="${m.id}">Ativar este cartão</button>` : ""}
-              <button type="button" class="btn-sm btn-vermelho" data-excluir-modelo="${m.id}">Excluir</button>
+              ${!m.ativo ? `<button type="button" class="btn-sm btn-azul" data-ativar="${docSnap.id}">Ativar este cartão</button>` : ""}
+              <button type="button" class="btn-sm btn-vermelho" data-excluir-modelo="${docSnap.id}">Excluir</button>
             </div>
           `;
           listaModelosEl.appendChild(div);
@@ -951,7 +854,7 @@
     );
 
     // =========================================================================
-    // CADASTROS SALVOS + FILTROS + ALERTA DE ENVIO + BOTÃO WHATSAPP
+    // CADASTROS SALVOS + ENVIAR PELO WHATSAPP + FILTROS + ALERTA DE JÁ ENVIADO
     // =========================================================================
     const listaCadastrosEl = document.getElementById("listaCadastros");
     const filtroBusca = document.getElementById("filtroBusca");
@@ -972,20 +875,52 @@
       return dt.toLocaleString("pt-BR");
     }
 
-    function montarTextoCartaoParaPessoa(pessoa) {
-      const modeloAtivo = modelosSalvos.find((m) => m.ativo) || modelosSalvos[0];
-      let baseTexto = modeloAtivo
-        ? modeloAtivo.texto
-        : "🎉 Feliz Aniversário, {nome}! Desejamos muita saúde, paz e realizações!";
+    function obterModeloAtivo() {
+      return (
+        todosModelos.find((m) => m.ativo) || {
+          titulo: "Padrão",
+          tipoMidia: "nenhuma",
+          midiaUrl: "",
+          texto: "🎉 *Feliz Aniversário, {nome}!* 🎉\n\nDesejamos um dia repleto de saúde, paz e alegrias!"
+        }
+      );
+    }
 
-      let mensagem = String(baseTexto)
+    function montarTextoPersonalizado(modelo, pessoa) {
+      return String(modelo.texto || "")
         .replace(/\{nome\}/gi, pessoa.nome || "")
         .replace(/\{endereco\}/gi, pessoa.endereco || "");
+    }
 
-      if (modeloAtivo && modeloAtivo.midiaUrl) {
-        mensagem += `\n\n${modeloAtivo.midiaUrl}`;
+    async function enviarPeloWhatsApp(pessoa) {
+      const modelo = obterModeloAtivo();
+      const mensagem = montarTextoPersonalizado(modelo, pessoa);
+      const telefoneLimpo = normalizarTelefoneBR(pessoa.telefone);
+
+      // Se houver mídia no modelo ativo, abre a mídia em nova aba para facilitar anexar no WhatsApp
+      if (modelo.tipoMidia !== "nenhuma" && modelo.midiaUrl) {
+        window.open(modelo.midiaUrl, "_blank", "noopener,noreferrer");
       }
-      return mensagem;
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(mensagem);
+        }
+      } catch (_) {}
+
+      const urlWhatsApp = `https://wa.me/${telefoneLimpo}?text=${encodeURIComponent(mensagem)}`;
+      window.open(urlWhatsApp, "_blank", "noopener,noreferrer");
+
+      const avisoMidiaTexto =
+        modelo.tipoMidia !== "nenhuma" && modelo.midiaUrl
+          ? " A mídia do modelo também foi aberta para você anexar no chat (para envio 100% automático de mídia sem anexar manualmente, use a API/webhook do WhatsApp)."
+          : "";
+
+      mostrarStatus(
+        statusAcaoLista,
+        `WhatsApp aberto para ${pessoa.nome} (+${telefoneLimpo}) com a mensagem copiada.${avisoMidiaTexto}`,
+        "ok"
+      );
     }
 
     function renderizarCadastros() {
@@ -1026,8 +961,8 @@
         div.className = "lista-item";
 
         const badgeEnvio = enviado
-          ? `<span class="badge badge-enviado">✓ Já enviado em ${anoAtual}${c.ultimoEnvioEm ? " (" + escapeHTML(formatarDataHoraBR(c.ultimoEnvioEm)) + ")" : ""}</span>`
-          : `<span class="badge badge-pendente">⏳ Ainda não enviado (${escapeHTML(c.dia)}/${escapeHTML(c.mes)})</span>`;
+          ? `<span class="badge badge-enviado">✓ Cartão já enviado em ${anoAtual}${c.ultimoEnvioEm ? " (" + escapeHTML(formatarDataHoraBR(c.ultimoEnvioEm)) + ")" : ""}</span>`
+          : `<span class="badge badge-pendente">⏳ Aguardando aniversário (${escapeHTML(c.dia)}/${escapeHTML(c.mes)})</span>`;
 
         div.innerHTML = `
           <div class="item-header">
@@ -1038,7 +973,7 @@
           <p><strong>WhatsApp:</strong> +${escapeHTML(c.telefone)}</p>
           <p><strong>Endereço:</strong> ${escapeHTML(c.endereco)}</p>
           <div class="acoes-item">
-            <button type="button" class="btn-sm btn-whatsapp" data-enviar-whats="${c.id}">
+            <button type="button" class="btn-sm btn-whatsapp" data-enviar-whatsapp="${c.id}">
               Enviar pelo WhatsApp
             </button>
             <button type="button" class="btn-sm ${enviado ? "btn-cinza" : "btn-azul"}" data-toggle-envio="${c.id}" data-enviado="${enviado ? "1" : "0"}">
@@ -1050,27 +985,12 @@
         listaCadastrosEl.appendChild(div);
       });
 
-      listaCadastrosEl.querySelectorAll("[data-enviar-whats]").forEach((btn) => {
+      listaCadastrosEl.querySelectorAll("[data-enviar-whatsapp]").forEach((btn) => {
         btn.addEventListener("click", async () => {
-          const id = btn.getAttribute("data-enviar-whats");
-          const pessoa = todosCadastros.find((item) => item.id === id);
+          const id = btn.getAttribute("data-enviar-whatsapp");
+          const pessoa = todosCadastros.find((p) => p.id === id);
           if (!pessoa) return;
-
-          if (jaFoiEnviadoEsteAno(pessoa)) {
-            const confirmarReenvio = confirm(
-              `Aviso: o cartão já foi marcado como enviado para ${pessoa.nome} neste ano (${anoAtual}). Deseja abrir o WhatsApp mesmo assim?`
-            );
-            if (!confirmarReenvio) return;
-          }
-
-          const textoFinal = montarTextoCartaoParaPessoa(pessoa);
-          const urlWhats = `https://wa.me/${encodeURIComponent(pessoa.telefone)}?text=${encodeURIComponent(textoFinal)}`;
-          window.open(urlWhats, "_blank", "noopener,noreferrer");
-
-          await updateDoc(doc(db, "aniversariantes", pessoa.id), {
-            ultimoEnvioAno: anoAtual,
-            ultimoEnvioEm: new Date().toISOString()
-          });
+          await enviarPeloWhatsApp(pessoa);
         });
       });
 
