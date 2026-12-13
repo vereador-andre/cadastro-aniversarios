@@ -168,6 +168,17 @@
       border-radius: 7px;
     }
 
+    .btn-agenda {
+      margin-top: 6px;
+      background-color: #0f766e;
+      font-size: 0.82rem;
+      padding: 7px 10px;
+      border-radius: 7px;
+    }
+    .btn-agenda:hover {
+      background-color: #115e59;
+    }
+
     .btn-whatsapp {
       background-color: #128c7e;
     }
@@ -348,6 +359,18 @@
       margin-top: 12px;
       display: none;
     }
+
+    .edicao-banner {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e40af;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: bold;
+      margin-bottom: 14px;
+      display: none;
+    }
   </style>
 </head>
 <body>
@@ -371,7 +394,6 @@
         </button>
       </div>
 
-      <!-- Painel da fila quando clicar em "Enviar todos do dia" -->
       <div id="painelFilaHoje" class="painel-fila">
         <div id="infoFilaAtual" style="font-weight: bold; color: #065f46; margin-bottom: 10px;"></div>
         <div class="acoes-item" style="margin-top: 0;">
@@ -388,8 +410,8 @@
       <div id="listaHoje" style="margin-top: 14px;">Carregando aniversariantes de hoje...</div>
     </div>
 
-    <!-- BLOCO 1: CADASTRO DE ANIVERSARIANTE -->
-    <div class="card">
+    <!-- BLOCO 1: CADASTRO E ALTERAÇÃO DE ANIVERSARIANTE -->
+    <div class="card" id="blocoCadastro">
       <div class="top-bar">
         <img
           class="app-logo-preview"
@@ -397,28 +419,56 @@
           src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23065f46'/%3E%3Cstop offset='100%25' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Ccircle cx='120' cy='115' r='14' fill='%23fde047'/%3E%3Ccircle cx='405' cy='125' r='12' fill='%23f9a8d4'/%3E%3Ccircle cx='95' cy='395' r='11' fill='%2393c5fd'/%3E%3Ccircle cx='418' cy='385' r='14' fill='%23fde047'/%3E%3Crect x='246' y='118' width='20' height='68' rx='8' fill='%23fef08a'/%3E%3Cpath d='M256 76 C274 102 274 120 256 128 C238 120 238 102 256 76 Z' fill='%23fb923c'/%3E%3Crect x='116' y='262' width='280' height='136' rx='24' fill='%23ffffff'/%3E%3Crect x='136' y='186' width='240' height='92' rx='22' fill='%23fef3c7'/%3E%3Cpath d='M136 254 Q176 286 216 254 T296 254 T376 254 L376 278 L136 278 Z' fill='%23f472b6'/%3E%3Crect x='116' y='324' width='280' height='18' fill='%2322c55e'/%3E%3C/svg%3E"
         />
         <div>
-          <h1>Cadastro de Aniversariante</h1>
-          <p class="subtitle" style="margin-bottom: 0;">Cadastre os dados do contato. A data precisa apenas do dia e do mês.</p>
+          <h1 id="tituloFormularioCadastro">Cadastro de Aniversariante</h1>
+          <p class="subtitle" style="margin-bottom: 0;">Digite o telefone (com DDD) ou tente puxar da agenda do aparelho. A data precisa apenas do dia e do mês.</p>
         </div>
+      </div>
+
+      <div id="bannerEdicao" class="edicao-banner">
+        ✏️ Editando cadastro existente. Altere os campos desejados e clique em <strong>Atualizar Cadastro</strong>.
       </div>
 
       <form id="cadastroForm" style="margin-top: 16px;">
         <div class="grid-2">
           <div class="form-group">
             <label for="nome">Nome completo *</label>
-            <input type="text" id="nome" placeholder="Ex.: Maria da Silva" required />
+            <input
+              type="text"
+              id="nome"
+              name="name"
+              autocomplete="name"
+              placeholder="Ex.: Maria da Silva"
+              required
+            />
           </div>
 
           <div class="form-group">
             <label for="telefone">Telefone (WhatsApp com DDD) *</label>
-            <input type="tel" id="telefone" placeholder="Ex.: 84999998888" required />
+            <input
+              type="tel"
+              id="telefone"
+              name="tel"
+              autocomplete="tel"
+              placeholder="Digite o número ou puxe da agenda (Ex.: 84999998888)"
+              required
+            />
+            <button type="button" id="btnPuxarAgenda" class="btn-agenda">
+              📇 Puxar da agenda (Contatos)
+            </button>
           </div>
         </div>
 
         <div class="grid-2">
           <div class="form-group">
             <label for="endereco">Endereço *</label>
-            <input type="text" id="endereco" placeholder="Rua, número, bairro, cidade" required />
+            <input
+              type="text"
+              id="endereco"
+              name="street-address"
+              autocomplete="street-address"
+              placeholder="Rua, número, bairro, cidade"
+              required
+            />
           </div>
 
           <div class="form-group">
@@ -446,7 +496,15 @@
           </div>
         </div>
 
-        <button type="submit" id="btnSalvarCadastro" class="btn-full">Salvar Cadastro</button>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="submit" id="btnSalvarCadastro" style="flex: 1; min-width: 200px;">
+            Salvar Cadastro
+          </button>
+          <button type="button" id="btnCancelarEdicao" class="btn-cinza" style="display: none;">
+            Cancelar edição
+          </button>
+        </div>
+
         <div id="statusCadastro" class="status"></div>
       </form>
     </div>
@@ -510,7 +568,7 @@
       </div>
     </div>
 
-    <!-- BLOCO 3: TODOS OS CADASTROS SALVOS + FILTROS -->
+    <!-- BLOCO 3: TODOS OS CADASTROS SALVOS + FILTROS + ALTERAR -->
     <div class="card">
       <h2>Todos os Cadastros Salvos</h2>
 
@@ -681,18 +739,106 @@
     const colModelos = collection(db, "modelos_cartao");
 
     // =========================================================================
-    // CADASTRO DE ANIVERSARIANTE (DIA E MÊS)
+    // PUXAR CONTATO DA AGENDA DO APARELHO (QUANDO SUPORTADO PELO NAVEGADOR)
+    // =========================================================================
+    const inputNome = document.getElementById("nome");
+    const inputTelefone = document.getElementById("telefone");
+    const inputEndereco = document.getElementById("endereco");
+    const btnPuxarAgenda = document.getElementById("btnPuxarAgenda");
+
+    btnPuxarAgenda.addEventListener("click", async () => {
+      statusCadastro.className = "status";
+      const suportaAgenda = "contacts" in navigator && "ContactsManager" in window;
+
+      if (!suportaAgenda) {
+        inputTelefone.focus();
+        mostrarStatus(
+          statusCadastro,
+          "Seu navegador/aparelho não abre a agenda diretamente por botão. Você pode digitar o número ou colar aqui no campo Telefone.",
+          "erro"
+        );
+        return;
+      }
+
+      try {
+        const contatos = await navigator.contacts.select(["name", "tel", "address"], { multiple: false });
+        if (!contatos || contatos.length === 0) return;
+
+        const contato = contatos[0];
+        if (contato.name && contato.name.length > 0 && !inputNome.value.trim()) {
+          inputNome.value = contato.name[0];
+        }
+        if (contato.tel && contato.tel.length > 0) {
+          inputTelefone.value = contato.tel[0];
+        }
+        if (contato.address && contato.address.length > 0 && !inputEndereco.value.trim()) {
+          const endObj = contato.address[0];
+          const enderecoTexto = typeof endObj === "string"
+            ? endObj
+            : [endObj.street, endObj.city, endObj.region].filter(Boolean).join(", ");
+          if (enderecoTexto) inputEndereco.value = enderecoTexto;
+        }
+
+        mostrarStatus(statusCadastro, "Dados puxados da agenda com sucesso! Confira e complete a data.", "ok");
+      } catch (err) {
+        console.error(err);
+        inputTelefone.focus();
+        mostrarStatus(
+          statusCadastro,
+          "Não foi possível abrir a agenda agora. Você pode digitar o telefone manualmente no campo.",
+          "erro"
+        );
+      }
+    });
+
+    // =========================================================================
+    // CADASTRO E ALTERAÇÃO DE ANIVERSARIANTE
     // =========================================================================
     const cadastroForm = document.getElementById("cadastroForm");
     const btnSalvarCadastro = document.getElementById("btnSalvarCadastro");
+    const btnCancelarEdicao = document.getElementById("btnCancelarEdicao");
+    const tituloFormularioCadastro = document.getElementById("tituloFormularioCadastro");
+    const bannerEdicao = document.getElementById("bannerEdicao");
+
+    let idEmEdicao = null;
+
+    function sairModoEdicao() {
+      idEmEdicao = null;
+      cadastroForm.reset();
+      tituloFormularioCadastro.textContent = "Cadastro de Aniversariante";
+      bannerEdicao.style.display = "none";
+      btnSalvarCadastro.textContent = "Salvar Cadastro";
+      btnCancelarEdicao.style.display = "none";
+    }
+
+    function entrarModoEdicao(pessoa) {
+      idEmEdicao = pessoa.id;
+      inputNome.value = pessoa.nome || "";
+      inputTelefone.value = pessoa.telefoneOriginal || pessoa.telefone || "";
+      inputEndereco.value = pessoa.endereco || "";
+      document.getElementById("diaAniversario").value = pessoa.dia || "";
+      document.getElementById("mesAniversario").value = pessoa.mes || "";
+
+      tituloFormularioCadastro.textContent = `Alterar Cadastro: ${pessoa.nome}`;
+      bannerEdicao.style.display = "block";
+      btnSalvarCadastro.textContent = "Atualizar Cadastro";
+      btnCancelarEdicao.style.display = "inline-block";
+
+      document.getElementById("blocoCadastro").scrollIntoView({ behavior: "smooth" });
+    }
+
+    btnCancelarEdicao.addEventListener("click", () => {
+      sairModoEdicao();
+      statusCadastro.className = "status";
+    });
 
     cadastroForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       statusCadastro.className = "status";
 
-      const nome = document.getElementById("nome").value.trim();
-      const telefoneDigitado = document.getElementById("telefone").value.trim();
-      const endereco = document.getElementById("endereco").value.trim();
+      const nome = inputNome.value.trim();
+      const telefoneDigitado = inputTelefone.value.trim();
+      const endereco = inputEndereco.value.trim();
       const dia = document.getElementById("diaAniversario").value;
       const mes = document.getElementById("mesAniversario").value;
       const telefone = normalizarTelefoneBR(telefoneDigitado);
@@ -705,32 +851,48 @@
       const mesDia = `${mes}-${dia}`;
 
       btnSalvarCadastro.disabled = true;
-      btnSalvarCadastro.textContent = "Salvando...";
+      btnSalvarCadastro.textContent = idEmEdicao ? "Atualizando..." : "Salvando...";
 
       try {
-        await comTimeout(
-          addDoc(colAniversariantes, {
-            nome,
-            telefone,
-            telefoneOriginal: telefoneDigitado,
-            endereco,
-            dia,
-            mes,
-            mesDia,
-            ultimoEnvioAno: "",
-            ultimoEnvioEm: "",
-            criadoEm: new Date().toISOString()
-          })
-        );
-
-        mostrarStatus(statusCadastro, `Cadastro de ${nome} (${dia}/${mes}) salvo com sucesso!`, "ok");
-        cadastroForm.reset();
+        if (idEmEdicao) {
+          await comTimeout(
+            updateDoc(doc(db, "aniversariantes", idEmEdicao), {
+              nome,
+              telefone,
+              telefoneOriginal: telefoneDigitado,
+              endereco,
+              dia,
+              mes,
+              mesDia,
+              atualizadoEm: new Date().toISOString()
+            })
+          );
+          mostrarStatus(statusCadastro, `Cadastro de ${nome} (${dia}/${mes}) atualizado com sucesso!`, "ok");
+          sairModoEdicao();
+        } else {
+          await comTimeout(
+            addDoc(colAniversariantes, {
+              nome,
+              telefone,
+              telefoneOriginal: telefoneDigitado,
+              endereco,
+              dia,
+              mes,
+              mesDia,
+              ultimoEnvioAno: "",
+              ultimoEnvioEm: "",
+              criadoEm: new Date().toISOString()
+            })
+          );
+          mostrarStatus(statusCadastro, `Cadastro de ${nome} (${dia}/${mes}) salvo com sucesso!`, "ok");
+          cadastroForm.reset();
+        }
       } catch (err) {
-        console.error("Erro ao salvar cadastro:", err);
+        console.error("Erro ao salvar/atualizar cadastro:", err);
         mostrarStatus(statusCadastro, `Erro ao salvar: ${err.message}`, "erro");
       } finally {
         btnSalvarCadastro.disabled = false;
-        btnSalvarCadastro.textContent = "Salvar Cadastro";
+        btnSalvarCadastro.textContent = idEmEdicao ? "Atualizar Cadastro" : "Salvar Cadastro";
       }
     });
 
@@ -1176,6 +1338,9 @@
             <button type="button" class="btn-sm btn-whatsapp" data-enviar-whatsapp="${c.id}">
               Enviar pelo WhatsApp
             </button>
+            <button type="button" class="btn-sm btn-azul" data-editar-cadastro="${c.id}">
+              Alterar
+            </button>
             <button type="button" class="btn-sm ${enviado ? "btn-cinza" : "btn-azul"}" data-toggle-envio="${c.id}" data-enviado="${enviado ? "1" : "0"}">
               ${enviado ? "Desmarcar envio" : "Marcar como enviado"}
             </button>
@@ -1194,6 +1359,14 @@
         });
       });
 
+      listaCadastrosEl.querySelectorAll("[data-editar-cadastro]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-editar-cadastro");
+          const pessoa = todosCadastros.find((p) => p.id === id);
+          if (pessoa) entrarModoEdicao(pessoa);
+        });
+      });
+
       listaCadastrosEl.querySelectorAll("[data-toggle-envio]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const id = btn.getAttribute("data-toggle-envio");
@@ -1208,6 +1381,9 @@
       listaCadastrosEl.querySelectorAll("[data-excluir-cadastro]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           if (!confirm("Deseja excluir este cadastro?")) return;
+          if (idEmEdicao === btn.getAttribute("data-excluir-cadastro")) {
+            sairModoEdicao();
+          }
           await deleteDoc(doc(db, "aniversariantes", btn.getAttribute("data-excluir-cadastro")));
         });
       });
